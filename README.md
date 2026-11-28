@@ -5,6 +5,8 @@ Desktop Taxi Booking System built with Python, Tkinter, SQLite, and OOP.
 ## Features
 
 - Customer, driver, and admin login flows
+- Text-based CLI menu for customers, drivers, and administrators
+- Tkinter GUI for the same workflows
 - User registration with name, address, phone, email
 - Taxi booking with pickup/drop-off, date, time, distance, car type
 - Fare estimation and booking history (edit/cancel pending bookings)
@@ -37,6 +39,14 @@ From project root:
 uv venv --python 3.14 .venv
 uv run -m app.main
 ```
+
+### Text-Based Menu (Required by the Brief)
+
+```bash
+uv run -m app.main --cli
+```
+
+The CLI reuses the same authentication, booking, validation, fare, and driver-assignment services as the GUI. Demo accounts are printed when the menu starts.
 
 ## Default Admin Account
 
