@@ -8,6 +8,8 @@ Put report figures here so `report/main.tex` can include them.
 - `uml/activity_diagram.png`
 - `uml/class_diagram.png`
 - `uml/erd.png`
+- `uml/erd_users.png`
+- `uml/erd_bookings.png`
 
 ## Recommended UI screenshots
 

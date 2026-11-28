@@ -1,9 +1,15 @@
-\begin{thebibliography}{4}
+\begin{thebibliography}{7}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Fowler(2004)]{fowler2004}
+Martin Fowler.
+\newblock \emph{UML Distilled: A Brief Guide to the Standard Object Modeling
+  Language}.
+\newblock Addison-Wesley, Boston, 3rd edition, 2004.
 
 \bibitem[{OWASP Foundation}(2026)]{owasp}
 {OWASP Foundation}.
@@ -26,10 +32,21 @@
   2026{\natexlab{b}}.
 \newblock Accessed: 2026-11-26.
 
+\bibitem[Sommerville(2016)]{sommerville2016}
+Ian Sommerville.
+\newblock \emph{Software Engineering}.
+\newblock Pearson, Harlow, 10th edition, 2016.
+
 \bibitem[{SQLite Consortium}(2026)]{sqlite}
 {SQLite Consortium}.
 \newblock Sqlite documentation.
 \newblock \url{https://www.sqlite.org/docs.html}, 2026.
 \newblock Accessed: 2026-11-26.
+
+\bibitem[Wing(2006)]{wing2006}
+Jeannette~M. Wing.
+\newblock Computational thinking.
+\newblock \emph{Communications of the ACM}, 49\penalty0 (3):\penalty0 33--35,
+  2006.
 
 \end{thebibliography}

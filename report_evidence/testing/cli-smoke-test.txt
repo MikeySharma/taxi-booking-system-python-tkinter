@@ -1,0 +1,122 @@
+============================================================
+ Taxi Booking System - Text-Based Menu
+ CIS093-1 Mathematics and Concepts for Computational Thinking
+============================================================
+Demo accounts:
+  Customer: alice@student.local / Alice@123
+  Driver:   driver1@taxi.local / Driver@123
+  Admin:    admin@taxi.local / Admin@123
+
+Main Menu
+1. Login
+2. Register as a customer
+3. Exit
+Select an option: 
+Login
+Email: Password: Login successful.
+Welcome, Alice Student (user).
+
+Customer Dashboard - Alice Student
+1. Create a booking
+2. View, edit, or cancel my bookings
+3. Logout
+Select an option: 
+Create Booking
+Pickup location: Drop-off location: Date (YYYY-MM-DD): Time (HH:MM): Distance in km: 
+  1. Standard
+  2. Premium
+  3. SUV
+Car type [1]: Booking created successfully.
+Booking #5 created. Estimated fare: $25.00
+
+Customer Dashboard - Alice Student
+1. Create a booking
+2. View, edit, or cancel my bookings
+3. Logout
+Select an option: Logged out.
+
+Main Menu
+1. Login
+2. Register as a customer
+3. Exit
+Select an option: 
+Login
+Email: Password: Login successful.
+Welcome, System Admin (admin).
+
+Admin Dashboard - System Admin
+1. View all bookings
+2. Assign a driver to a booking
+3. Update a booking status
+4. Logout
+Select an option: 
+  ID  Customer            Route                                 Date        Time   Car            Fare  Status      Driver
+------------------------------------------------------------------------------------------------------------------------------------
+   1  Alice Student       University Gate -> City Center        2026-12-20  09:00  Standard     $23.75  pending     Ramesh Driver
+   2  Alice Student       Main Library -> Airport               2026-12-20  11:00  Premium      $63.75  confirmed   Sita Driver
+   3  Bob Student         Student Hostel -> Railway Station     2026-12-21  10:30  SUV          $54.00  completed   Ramesh Driver
+   4  Bob Student         Shopping Mall -> Hospital             2026-12-21  16:00  Standard     $17.50  cancelled   -
+   5  Alice Student       A -> B                                2026-12-30  12:00  Standard     $25.00  pending     -
+
+Booking ID to assign (0 to go back) [0]: 
+  1. Ramesh Driver <driver1@taxi.local>
+  2. Sita Driver <driver2@taxi.local>
+Select a driver [1]: Driver assigned successfully.
+
+Admin Dashboard - System Admin
+1. View all bookings
+2. Assign a driver to a booking
+3. Update a booking status
+4. Logout
+Select an option: 
+  ID  Customer            Route                                 Date        Time   Car            Fare  Status      Driver
+------------------------------------------------------------------------------------------------------------------------------------
+   1  Alice Student       University Gate -> City Center        2026-12-20  09:00  Standard     $23.75  pending     Ramesh Driver
+   2  Alice Student       Main Library -> Airport               2026-12-20  11:00  Premium      $63.75  confirmed   Sita Driver
+   3  Bob Student         Student Hostel -> Railway Station     2026-12-21  10:30  SUV          $54.00  completed   Ramesh Driver
+   4  Bob Student         Shopping Mall -> Hospital             2026-12-21  16:00  Standard     $17.50  cancelled   -
+   5  Alice Student       A -> B                                2026-12-30  12:00  Standard     $25.00  pending     Sita Driver
+
+Booking ID to update (0 to go back) [0]: 
+  1. pending
+  2. confirmed
+  3. completed
+  4. cancelled
+New status [1]: Booking status updated.
+
+Admin Dashboard - System Admin
+1. View all bookings
+2. Assign a driver to a booking
+3. Update a booking status
+4. Logout
+Select an option: Logged out.
+
+Main Menu
+1. Login
+2. Register as a customer
+3. Exit
+Select an option: 
+Login
+Email: Password: Login successful.
+Welcome, Sita Driver (driver).
+
+Driver Dashboard - Sita Driver
+1. View my assigned trips
+2. Logout
+Select an option: 
+  ID  Customer            Route                                 Date        Time   Car            Fare  Status      Driver
+------------------------------------------------------------------------------------------------------------------------------------
+   2  Alice Student       Main Library -> Airport               2026-12-20  11:00  Premium      $63.75  confirmed   Sita Driver
+   5  Alice Student       A -> B                                2026-12-30  12:00  Standard     $25.00  confirmed   Sita Driver
+
+
+Driver Dashboard - Sita Driver
+1. View my assigned trips
+2. Logout
+Select an option: Logged out.
+
+Main Menu
+1. Login
+2. Register as a customer
+3. Exit
+Select an option: Goodbye.
