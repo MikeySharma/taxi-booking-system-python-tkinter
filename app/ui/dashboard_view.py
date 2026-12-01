@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-import tkinter as tk
 from datetime import date
 from tkinter import messagebox
 from tkinter import ttk
 
 from app.ui import theme
+from app.ui.widgets import stat_card
 from app.utils.constants import (
     BOOKING_CANCELLED,
     BOOKING_COMPLETED,
@@ -55,7 +55,7 @@ class DashboardView(ttk.Frame):
         stats_row.pack(fill="x")
         for index, (value, label, accent) in enumerate(stats):
             stats_row.columnconfigure(index, weight=1, uniform="stat")
-            self._stat_card(stats_row, index, value, label, accent)
+            stat_card(stats_row, index, label, accent, str(value))
 
         ttk.Label(self, text="Quick actions", style="SectionTitle.TLabel").pack(
             anchor="w", pady=(20, 8)
@@ -169,19 +169,6 @@ class DashboardView(ttk.Frame):
             (unassigned, "Unassigned", theme.DANGER),
             (pending, "Pending", theme.WARNING),
         ]
-
-    @staticmethod
-    def _stat_card(parent, column: int, value: int, label: str, accent: str) -> None:
-        card = ttk.Frame(parent, style="StatCard.TFrame", padding=(18, 12))
-        card.grid(
-            row=0,
-            column=column,
-            sticky="nsew",
-            padx=(0, 10) if column < 2 else 0,
-        )
-        tk.Frame(card, bg=accent, height=3).pack(fill="x", pady=(0, 8))
-        ttk.Label(card, text=str(value), style="StatValue.TLabel").pack(anchor="w")
-        ttk.Label(card, text=label, style="StatLabel.TLabel").pack(anchor="w", pady=(2, 0))
 
     @staticmethod
     def _action_card(

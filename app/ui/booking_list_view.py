@@ -238,43 +238,19 @@ class BookingListView(ttk.Frame):
         ).pack(side="right")
 
         columns = (
-            "id",
-            "pickup",
-            "dropoff",
-            "date",
-            "time",
-            "car",
-            "driver",
-            "fare",
-            "status",
+            ("id", "ID", 50),
+            ("pickup", "Pickup", 150),
+            ("dropoff", "Drop-off", 150),
+            ("date", "Date", 95),
+            ("time", "Time", 65),
+            ("car", "Car", 80),
+            ("driver", "Driver", 150),
+            ("fare", "Fare", 80),
+            ("status", "Status", 90),
         )
-        headings = {
-            "id": "ID",
-            "pickup": "Pickup",
-            "dropoff": "Drop-off",
-            "date": "Date",
-            "time": "Time",
-            "car": "Car",
-            "driver": "Driver",
-            "fare": "Fare",
-            "status": "Status",
-        }
-        widths = {
-            "id": 50,
-            "pickup": 150,
-            "dropoff": 150,
-            "date": 95,
-            "time": 65,
-            "car": 80,
-            "driver": 150,
-            "fare": 80,
-            "status": 90,
-        }
         self.table = DataTable(
             self,
             columns=columns,
-            headings=headings,
-            widths=widths,
             height=16,
             on_double_click=self.on_edit_selected,
         )

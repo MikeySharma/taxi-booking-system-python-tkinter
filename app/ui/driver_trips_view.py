@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-import tkinter as tk
 from datetime import date
 from tkinter import messagebox
 from tkinter import ttk
 
 from app.ui import theme
-from app.ui.widgets import DataTable, status_text
+from app.ui.widgets import DataTable, stat_card, status_text
 from app.utils.constants import BOOKING_CANCELLED, BOOKING_COMPLETED, ROLE_DRIVER
 from app.utils.helpers import format_currency
 
@@ -38,9 +37,9 @@ class DriverTripsView(ttk.Frame):
         stats_row.pack(fill="x")
         for index in range(3):
             stats_row.columnconfigure(index, weight=1, uniform="stat")
-        self.total_value = self._stat_card(stats_row, 0, "Assigned trips", theme.PRIMARY)
-        self.upcoming_value = self._stat_card(stats_row, 1, "Upcoming", theme.WARNING)
-        self.completed_value = self._stat_card(stats_row, 2, "Completed", theme.SUCCESS)
+        self.total_value = stat_card(stats_row, 0, "Assigned trips", theme.PRIMARY)
+        self.upcoming_value = stat_card(stats_row, 1, "Upcoming", theme.WARNING)
+        self.completed_value = stat_card(stats_row, 2, "Completed", theme.SUCCESS)
 
         toolbar = ttk.Frame(self)
         toolbar.pack(fill="x", pady=(14, 8))
@@ -60,66 +59,21 @@ class DriverTripsView(ttk.Frame):
         self.count_label.pack(side="right", padx=(0, 12))
 
         columns = (
-            "id",
-            "customer",
-            "pickup",
-            "dropoff",
-            "date",
-            "time",
-            "car",
-            "fare",
-            "status",
+            ("id", "ID", 50),
+            ("customer", "Customer", 170),
+            ("pickup", "Pickup", 140),
+            ("dropoff", "Drop-off", 140),
+            ("date", "Date", 95),
+            ("time", "Time", 65),
+            ("car", "Car", 80),
+            ("fare", "Fare", 80),
+            ("status", "Status", 90),
         )
-        headings = {
-            "id": "ID",
-            "customer": "Customer",
-            "pickup": "Pickup",
-            "dropoff": "Drop-off",
-            "date": "Date",
-            "time": "Time",
-            "car": "Car",
-            "fare": "Fare",
-            "status": "Status",
-        }
-        widths = {
-            "id": 50,
-            "customer": 170,
-            "pickup": 140,
-            "dropoff": 140,
-            "date": 95,
-            "time": 65,
-            "car": 80,
-            "fare": 80,
-            "status": 90,
-        }
-        self.table = DataTable(
-            self,
-            columns=columns,
-            headings=headings,
-            widths=widths,
-            height=14,
-        )
+        self.table = DataTable(self, columns=columns, height=14)
         self.table.pack(fill="both", expand=True)
 
         self.app.set_escape_action(self.app.show_dashboard)
         self.refresh()
-
-    @staticmethod
-    def _stat_card(parent, column: int, label: str, accent: str) -> ttk.Label:
-        card = ttk.Frame(parent, style="StatCard.TFrame", padding=(18, 12))
-        card.grid(
-            row=0,
-            column=column,
-            sticky="nsew",
-            padx=(0, 10) if column < 2 else 0,
-        )
-        tk.Frame(card, bg=accent, height=3).pack(fill="x", pady=(0, 8))
-        value_label = ttk.Label(card, text="0", style="StatValue.TLabel")
-        value_label.pack(anchor="w")
-        ttk.Label(card, text=label, style="StatLabel.TLabel").pack(
-            anchor="w", pady=(2, 0)
-        )
-        return value_label
 
     def refresh(self) -> None:
         trips = self.app.booking_service.get_driver_bookings(self.app.current_user.id)

@@ -38,10 +38,6 @@ class UserRepository:
         row = self.db.fetch_one("SELECT * FROM users WHERE id = ?", (user_id,))
         return User.from_row(row) if row else None
 
-    def list_users(self) -> list[User]:
-        rows = self.db.fetch_all("SELECT * FROM users ORDER BY created_at DESC")
-        return [User.from_row(row) for row in rows]
-
     def list_drivers(self) -> list[User]:
         rows = self.db.fetch_all(
             "SELECT * FROM users WHERE role = ? ORDER BY full_name ASC",

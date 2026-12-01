@@ -389,7 +389,6 @@ class TaxiCLI:
     def _print_banner() -> None:
         print("=" * 60)
         print(" Taxi Booking System - Text-Based Menu")
-        print(" CIS093-1 Mathematics and Concepts for Computational Thinking")
         print("=" * 60)
         print("Demo accounts:")
         print("  Customer: alice@student.local / Alice@123")

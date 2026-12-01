@@ -134,14 +134,6 @@ class BookingService:
             return False, "Unable to cancel booking right now."
         return True, "Booking cancelled successfully."
 
-    def estimate_fare(self, distance_text: str, car_type: str) -> tuple[bool, str, float | None]:
-        try:
-            distance_km = float(distance_text)
-            fare = self.fare_service.calculate_fare(distance_km, car_type)
-            return True, "Fare estimated.", fare
-        except ValueError as exc:
-            return False, str(exc), None
-
     def get_user_bookings(self, user_id: int) -> list[Booking]:
         return self.booking_repo.list_by_user(user_id)
 

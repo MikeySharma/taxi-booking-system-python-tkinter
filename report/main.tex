@@ -224,11 +224,15 @@ Figure \ref{fig:class} shows the layered class structure, with UI, service, repo
 
 \subsection{Database Design (ERM/ERD)}
 \safeimage[0.97\textwidth]{uml/erd.png}{ERD Overview: Users and Bookings Relationship}{fig:erd}
-Figure \ref{fig:erd} shows the users-to-bookings relationship; the entity detail figures document the keys and delete rules.
+Figure \ref{fig:erd} shows the core relationship model. A customer (user role) can create many bookings, while each booking belongs to exactly one customer. Driver assignment is optional at booking creation time and is represented by \texttt{assigned\_driver\_id}.
+
+The ERD also reflects the implemented foreign-key actions from the schema: deleting a customer cascades to that customer's bookings, and deleting an assigned driver sets \texttt{assigned\_driver\_id} to \texttt{NULL}. These rules keep historical bookings valid while maintaining referential integrity.
 
 \safeimage[0.95\textwidth]{uml/erd_users.png}{ERD Entity Detail: Users Table}{fig:erd-users}
+Figure \ref{fig:erd-users} expands the \texttt{users} entity with its primary key, unique email constraint, and role field used for role-based access (customer, admin, driver).
 
 \safeimage[0.97\textwidth]{uml/erd_bookings.png}{ERD Entity Detail: Bookings Table and Foreign Key Rules}{fig:erd-bookings}
+Figure \ref{fig:erd-bookings} expands the \texttt{bookings} entity, including customer linkage, optional driver linkage, status progression field, and audit timestamps (\texttt{created\_at}, \texttt{updated\_at}).
 
 % ======================================
 \section{Physical Database Design}

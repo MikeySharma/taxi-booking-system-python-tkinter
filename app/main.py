@@ -8,15 +8,16 @@ from app.db.seed import seed_admin, seed_sample_data
 
 def main() -> None:
     db = get_db()
-    db.init_schema()
-    seed_admin(db)
-    seed_sample_data(db)
 
     if "--cli" in sys.argv:
         from app.cli import run_cli
 
         run_cli(db)
         return
+
+    db.init_schema()
+    seed_admin(db)
+    seed_sample_data(db)
 
     from app.ui.app_window import AppWindow
 

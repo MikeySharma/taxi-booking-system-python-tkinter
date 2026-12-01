@@ -89,13 +89,6 @@ class AppWindow(tk.Tk):
             fg="#ffffff",
             font=(theme.FONT_FAMILY, 14, "bold"),
         ).pack(anchor="w")
-        tk.Label(
-            brand,
-            text="CIS093-1  ·  Assessment 2",
-            bg=theme.NAVY,
-            fg="#94a3b8",
-            font=(theme.FONT_FAMILY, 9),
-        ).pack(anchor="w")
 
         self.user_area = tk.Frame(self.appbar, bg=theme.NAVY)
         self.user_name_label = tk.Label(

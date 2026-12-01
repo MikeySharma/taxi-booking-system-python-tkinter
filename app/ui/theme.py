@@ -7,7 +7,6 @@ from tkinter import ttk
 
 BACKGROUND = "#eef2f9"
 SURFACE = "#ffffff"
-SURFACE_ALT = "#f8fafc"
 TEXT = "#0f172a"
 TEXT_MUTED = "#64748b"
 BORDER = "#dbe3ef"
@@ -24,7 +23,7 @@ DANGER_LIGHT = "#fee2e2"
 
 FONT_FAMILY = "Segoe UI"
 
-_STATUS_BAR = "#e2e8f0"
+STATUS_BAR_BG = "#e2e8f0"
 
 
 def _pick_font_family(root: tk.Misc) -> str:
@@ -69,15 +68,6 @@ def apply_theme(root: tk.Misc, style: ttk.Style) -> None:
         darkcolor=BORDER,
     )
     style.configure(
-        "StatCard.TFrame",
-        background=SURFACE,
-        relief="solid",
-        borderwidth=1,
-        bordercolor=BORDER,
-        lightcolor=BORDER,
-        darkcolor=BORDER,
-    )
-    style.configure(
         "CardInner.TFrame",
         background=SURFACE,
         borderwidth=0,
@@ -89,127 +79,28 @@ def apply_theme(root: tk.Misc, style: ttk.Style) -> None:
     # ---------------------------------------------------------------
     # Labels
     # ---------------------------------------------------------------
-    style.configure("TLabel", background=BACKGROUND, foreground=TEXT)
-    style.configure(
-        "Hero.TLabel",
-        background=BACKGROUND,
-        foreground=TEXT,
-        font=(FONT_FAMILY, 24, "bold"),
-    )
-    style.configure(
-        "Title.TLabel",
-        background=BACKGROUND,
-        foreground=TEXT,
-        font=(FONT_FAMILY, 20, "bold"),
-    )
-    style.configure(
-        "SectionTitle.TLabel",
-        background=BACKGROUND,
-        foreground=TEXT,
-        font=(FONT_FAMILY, 13, "bold"),
-    )
-    style.configure(
-        "Subtitle.TLabel",
-        background=BACKGROUND,
-        foreground=TEXT_MUTED,
-        font=(FONT_FAMILY, 11),
-    )
-    style.configure(
-        "Muted.TLabel",
-        background=BACKGROUND,
-        foreground=TEXT_MUTED,
-        font=(FONT_FAMILY, 10),
-    )
-    style.configure(
-        "CardTitle.TLabel",
-        background=SURFACE,
-        foreground=TEXT,
-        font=(FONT_FAMILY, 16, "bold"),
-    )
-    style.configure(
-        "CardText.TLabel",
-        background=SURFACE,
-        foreground=TEXT_MUTED,
-        font=(FONT_FAMILY, 10),
-    )
-    style.configure(
-        "Field.TLabel",
-        background=SURFACE,
-        foreground=TEXT_MUTED,
-        font=(FONT_FAMILY, 9, "bold"),
-    )
-    style.configure(
-        "AuthTitle.TLabel",
-        background=SURFACE,
-        foreground=TEXT,
-        font=(FONT_FAMILY, 22, "bold"),
-    )
-    style.configure(
-        "AuthSubtitle.TLabel",
-        background=SURFACE,
-        foreground=TEXT_MUTED,
-        font=(FONT_FAMILY, 10),
-    )
-    style.configure(
-        "Hint.TLabel",
-        background=SURFACE,
-        foreground=TEXT_MUTED,
-        font=(FONT_FAMILY, 9),
-    )
-    style.configure(
-        "Error.TLabel",
-        background=SURFACE,
-        foreground=DANGER,
-        font=(FONT_FAMILY, 9),
-    )
-    style.configure(
-        "EmptyTitle.TLabel",
-        background=SURFACE,
-        foreground=TEXT,
-        font=(FONT_FAMILY, 14, "bold"),
-    )
-    style.configure(
-        "EmptyHint.TLabel",
-        background=SURFACE,
-        foreground=TEXT_MUTED,
-        font=(FONT_FAMILY, 10),
-    )
-    style.configure(
-        "StatValue.TLabel",
-        background=SURFACE,
-        foreground=TEXT,
-        font=(FONT_FAMILY, 22, "bold"),
-    )
-    style.configure(
-        "StatLabel.TLabel",
-        background=SURFACE,
-        foreground=TEXT_MUTED,
-        font=(FONT_FAMILY, 9, "bold"),
-    )
-    style.configure(
-        "FareValue.TLabel",
-        background=SURFACE,
-        foreground=PRIMARY_DARK,
-        font=(FONT_FAMILY, 28, "bold"),
-    )
-    style.configure(
-        "FareRow.TLabel",
-        background=SURFACE,
-        foreground=TEXT_MUTED,
-        font=(FONT_FAMILY, 9),
-    )
-    style.configure(
-        "FareAmount.TLabel",
-        background=SURFACE,
-        foreground=TEXT,
-        font=(FONT_FAMILY, 9, "bold"),
-    )
-    style.configure(
-        "FareTotal.TLabel",
-        background=SURFACE,
-        foreground=TEXT,
-        font=(FONT_FAMILY, 11, "bold"),
-    )
+    def label_style(name, background, foreground, size, weight=None):
+        font = (FONT_FAMILY, size, weight) if weight else (FONT_FAMILY, size)
+        style.configure(name, background=background, foreground=foreground, font=font)
+
+    label_style("TLabel", BACKGROUND, TEXT, 10)
+    label_style("Title.TLabel", BACKGROUND, TEXT, 20, "bold")
+    label_style("SectionTitle.TLabel", BACKGROUND, TEXT, 13, "bold")
+    label_style("Muted.TLabel", BACKGROUND, TEXT_MUTED, 10)
+    label_style("CardTitle.TLabel", SURFACE, TEXT, 16, "bold")
+    label_style("CardText.TLabel", SURFACE, TEXT_MUTED, 10)
+    label_style("Field.TLabel", SURFACE, TEXT_MUTED, 9, "bold")
+    label_style("AuthTitle.TLabel", SURFACE, TEXT, 22, "bold")
+    label_style("AuthSubtitle.TLabel", SURFACE, TEXT_MUTED, 10)
+    label_style("Hint.TLabel", SURFACE, TEXT_MUTED, 9)
+    label_style("Error.TLabel", SURFACE, DANGER, 9)
+    label_style("EmptyTitle.TLabel", SURFACE, TEXT, 14, "bold")
+    label_style("EmptyHint.TLabel", SURFACE, TEXT_MUTED, 10)
+    label_style("StatValue.TLabel", SURFACE, TEXT, 22, "bold")
+    label_style("StatLabel.TLabel", SURFACE, TEXT_MUTED, 9, "bold")
+    label_style("FareValue.TLabel", SURFACE, PRIMARY_DARK, 28, "bold")
+    label_style("FareRow.TLabel", SURFACE, TEXT_MUTED, 9)
+    label_style("FareAmount.TLabel", SURFACE, TEXT, 9, "bold")
 
     # ---------------------------------------------------------------
     # Inputs
@@ -365,40 +256,3 @@ def apply_theme(root: tk.Misc, style: ttk.Style) -> None:
         relief="flat",
     )
     style.map("TScrollbar", background=[("active", "#94a3b8")])
-
-    # ---------------------------------------------------------------
-    # Labelframes (kept for compatibility with older views)
-    # ---------------------------------------------------------------
-    style.configure(
-        "TLabelframe",
-        background=BACKGROUND,
-        borderwidth=1,
-        relief="solid",
-        bordercolor=BORDER,
-        lightcolor=BORDER,
-        darkcolor=BORDER,
-    )
-    style.configure(
-        "TLabelframe.Label",
-        background=BACKGROUND,
-        foreground=TEXT,
-        font=(FONT_FAMILY, 10, "bold"),
-    )
-    style.configure(
-        "Panel.TLabelframe",
-        background=SURFACE,
-        borderwidth=1,
-        relief="solid",
-        bordercolor=BORDER,
-        lightcolor=BORDER,
-        darkcolor=BORDER,
-    )
-    style.configure(
-        "Panel.TLabelframe.Label",
-        background=BACKGROUND,
-        foreground=TEXT,
-        font=(FONT_FAMILY, 10, "bold"),
-    )
-
-
-STATUS_BAR_BG = _STATUS_BAR

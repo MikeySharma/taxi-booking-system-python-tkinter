@@ -4,10 +4,6 @@ import tkinter as tk
 from tkinter import ttk
 from typing import Callable, Sequence
 
-from app.utils.constants import BOOKING_STATUSES
-
-
-STATUS_LABELS = {status: status.replace("_", " ").title() for status in BOOKING_STATUSES}
 
 STATUS_COLORS = {
     "pending": ("#fef3c7", "#92400e"),
@@ -25,7 +21,28 @@ SELECTED_STATUS_COLORS = {
 
 
 def status_text(status: str) -> str:
-    return STATUS_LABELS.get(status, status.replace("_", " ").title())
+    return status.replace("_", " ").title()
+
+
+def stat_card(
+    parent,
+    column: int,
+    label: str,
+    accent: str,
+    value: str = "0",
+) -> ttk.Label:
+    card = ttk.Frame(parent, style="Card.TFrame", padding=(18, 12))
+    card.grid(
+        row=0,
+        column=column,
+        sticky="nsew",
+        padx=(0, 10) if column < 2 else 0,
+    )
+    tk.Frame(card, bg=accent, height=3).pack(fill="x", pady=(0, 8))
+    value_label = ttk.Label(card, text=value, style="StatValue.TLabel")
+    value_label.pack(anchor="w")
+    ttk.Label(card, text=label, style="StatLabel.TLabel").pack(anchor="w", pady=(2, 0))
+    return value_label
 
 
 class PasswordEntry(ttk.Frame):
@@ -67,9 +84,7 @@ class DataTable(ttk.Frame):
     def __init__(
         self,
         parent,
-        columns: Sequence[str],
-        headings: dict[str, str],
-        widths: dict[str, int],
+        columns: Sequence[tuple[str, str, int]],
         height: int = 16,
         on_double_click: Callable[[], None] | None = None,
     ):
@@ -77,7 +92,7 @@ class DataTable(ttk.Frame):
 
         self.tree = ttk.Treeview(
             self,
-            columns=tuple(columns),
+            columns=tuple(key for key, _, _ in columns),
             show="tree headings",
             height=height,
             selectmode="browse",
@@ -94,9 +109,9 @@ class DataTable(ttk.Frame):
         self.grid_rowconfigure(0, weight=1)
         self.grid_columnconfigure(0, weight=1)
 
-        for column in columns:
-            self.tree.heading(column, text=headings[column])
-            self.tree.column(column, width=widths[column], minwidth=45, anchor="center")
+        for key, heading, width in columns:
+            self.tree.heading(key, text=heading)
+            self.tree.column(key, width=width, minwidth=45, anchor="center")
 
         for status, (background, foreground) in STATUS_COLORS.items():
             self.tree.tag_configure(status, background=background, foreground=foreground)
@@ -114,19 +129,17 @@ class DataTable(ttk.Frame):
         if on_double_click is not None:
             self.tree.bind("<Double-1>", self._handle_double_click)
 
-        self._empty_title = "No records found"
-        self._empty_hint = "There is nothing to display yet."
         self.empty_frame = ttk.Frame(self, style="CardInner.TFrame")
         self.empty_title = ttk.Label(
             self.empty_frame,
-            text=self._empty_title,
+            text="No records found",
             style="EmptyTitle.TLabel",
             anchor="center",
         )
         self.empty_title.pack()
         self.empty_hint = ttk.Label(
             self.empty_frame,
-            text=self._empty_hint,
+            text="There is nothing to display yet.",
             style="EmptyHint.TLabel",
             anchor="center",
             justify="center",
@@ -144,15 +157,12 @@ class DataTable(ttk.Frame):
         self.empty_hint.configure(text=hint)
 
     def clear(self) -> None:
-        for item in self.tree.get_children():
-            self.tree.delete(item)
+        self.tree.delete(*self.tree.get_children())
         self._status_by_item.clear()
 
     def insert_row(self, values: Sequence[object], status: str | None = None) -> None:
-        tags: tuple[str, ...] = ()
         normalized = status.lower() if status else None
-        if normalized:
-            tags = (normalized,)
+        tags = (normalized,) if normalized else ()
         item = self.tree.insert("", "end", values=tuple(values), tags=tags)
         if normalized:
             self._status_by_item[item] = normalized
@@ -190,12 +200,6 @@ class DataTable(ttk.Frame):
             return int(values[0])
         except (TypeError, ValueError):
             return None
-
-    def select_first(self) -> None:
-        children = self.tree.get_children()
-        if children:
-            self.tree.selection_set(children[0])
-            self.tree.focus(children[0])
 
 
 def center_over(window: tk.Toplevel, parent: tk.Misc) -> None:

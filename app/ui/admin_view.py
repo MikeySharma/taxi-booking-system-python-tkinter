@@ -139,48 +139,18 @@ class AdminView(ttk.Frame):
         self.assign_button.state(["disabled"])
 
         columns = (
-            "id",
-            "customer",
-            "pickup",
-            "dropoff",
-            "date",
-            "time",
-            "car",
-            "driver",
-            "fare",
-            "status",
+            ("id", "ID", 50),
+            ("customer", "Customer", 160),
+            ("pickup", "Pickup", 110),
+            ("dropoff", "Drop-off", 110),
+            ("date", "Date", 95),
+            ("time", "Time", 65),
+            ("car", "Car", 75),
+            ("driver", "Assigned driver", 150),
+            ("fare", "Fare", 80),
+            ("status", "Status", 90),
         )
-        headings = {
-            "id": "ID",
-            "customer": "Customer",
-            "pickup": "Pickup",
-            "dropoff": "Drop-off",
-            "date": "Date",
-            "time": "Time",
-            "car": "Car",
-            "driver": "Assigned driver",
-            "fare": "Fare",
-            "status": "Status",
-        }
-        widths = {
-            "id": 50,
-            "customer": 160,
-            "pickup": 110,
-            "dropoff": 110,
-            "date": 95,
-            "time": 65,
-            "car": 75,
-            "driver": 150,
-            "fare": 80,
-            "status": 90,
-        }
-        self.table = DataTable(
-            self,
-            columns=columns,
-            headings=headings,
-            widths=widths,
-            height=14,
-        )
+        self.table = DataTable(self, columns=columns, height=14)
         self.table.pack(fill="both", expand=True)
         self.table.tree.bind("<<TreeviewSelect>>", self._on_select, add="+")
 
