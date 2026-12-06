@@ -1,10 +1,11 @@
 # Manual and End-to-End Test Cases
 
-Execution date: 2026-11-28
+Execution date: 2026-12-06
 
 The automated service-layer tests are recorded in `test-execution-log.md`. The
 cases below cover the user-facing workflows and are supported by the automated
-tests and the captured CLI/GUI evidence.
+tests and the captured CLI/GUI evidence. The matching screenshots are in
+`report_evidence/screenshots/`; see `screenshots/README.md` for the mapping.
 
 | TC ID | Module | Scenario | Input Data | Expected Result | Actual Result | Status | Evidence |
 |------:|--------|----------|------------|-----------------|---------------|--------|----------|

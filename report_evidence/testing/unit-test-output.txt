@@ -15,6 +15,6 @@ test_valid_email (test_validation.TestValidationService.test_valid_email) ... ok
 test_valid_phone (test_validation.TestValidationService.test_valid_phone) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.229s
+Ran 15 tests in 0.231s
 
 OK

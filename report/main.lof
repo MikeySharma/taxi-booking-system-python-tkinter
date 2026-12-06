@@ -1,6 +1,6 @@
 \contentsline {figure}{\numberline {1}{\ignorespaces Use Case Diagram: Customer, Driver, and Admin Interactions}}{3}{figure.27}%
 \contentsline {figure}{\numberline {2}{\ignorespaces Activity Diagram: Booking and Assignment Flow}}{4}{figure.29}%
-\contentsline {figure}{\numberline {3}{\ignorespaces Class Diagram: Layered OOP Components}}{5}{figure.31}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Class Diagram: Layered OOP Components and Repository Inheritance}}{5}{figure.31}%
 \contentsline {figure}{\numberline {4}{\ignorespaces ERD Overview: Users and Bookings Relationship}}{6}{figure.33}%
 \contentsline {figure}{\numberline {5}{\ignorespaces ERD Entity Detail: Users Table}}{7}{figure.34}%
 \contentsline {figure}{\numberline {6}{\ignorespaces ERD Entity Detail: Bookings Table and Foreign Key Rules}}{7}{figure.35}%
@@ -8,9 +8,9 @@
 \contentsline {figure}{\numberline {8}{\ignorespaces SQLite Screenshot: Bookings Table Structure and Foreign Keys}}{9}{figure.42}%
 \contentsline {figure}{\numberline {9}{\ignorespaces SQLite Screenshot: Seeded Skeleton Data (Users and Bookings)}}{10}{figure.45}%
 \contentsline {figure}{\numberline {10}{\ignorespaces Login Screen with Demo Accounts}}{13}{figure.53}%
-\contentsline {figure}{\numberline {11}{\ignorespaces Customer Registration Screen}}{14}{figure.54}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Customer Registration Screen}}{13}{figure.54}%
 \contentsline {figure}{\numberline {12}{\ignorespaces Customer Dashboard with Booking Summary}}{14}{figure.55}%
-\contentsline {figure}{\numberline {13}{\ignorespaces Booking Form with Live Fare Estimate}}{15}{figure.56}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Booking Form with Live Fare Estimate}}{14}{figure.56}%
 \contentsline {figure}{\numberline {14}{\ignorespaces Customer Booking List with Search and Status Filters}}{15}{figure.57}%
-\contentsline {figure}{\numberline {15}{\ignorespaces Admin Panel with Selection Marker and Driver Assignment}}{16}{figure.58}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Admin Panel with Selection Marker and Driver Assignment}}{15}{figure.58}%
 \contentsline {figure}{\numberline {16}{\ignorespaces Driver Assigned Trips with Summary Cards}}{16}{figure.59}%

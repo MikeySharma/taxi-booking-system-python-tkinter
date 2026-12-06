@@ -1,30 +1,32 @@
-# Screenshot Shot List
+# Screenshot Capture Checklist
 
-Capture and save screenshots with clear filenames in these folders:
+All items below are captured and stored in this folder.
 
 ## 01-login-register
-- Login screen
-- Register screen with address field
-- Successful login message
+- [x] Login screen: `01-login-screen.png`
+- [x] Register screen with address field: `02-register-screen.png`
+- [x] Successful login message: `03-login-success.png`
 
 ## 02-customer-booking
-- Create booking form (with date/time)
-- Fare estimate shown
-- Booking history list
-- Edit booking dialog
-- Cancel booking confirmation/result
+- [x] Create booking form with date/time: `01-booking-form-with-fare.png`
+- [x] Fare estimate shown: `01-booking-form-with-fare.png`
+- [x] Booking history list: `02-booking-history.png`
+- [x] Edit booking dialog: `03-edit-dialog.png`
+- [x] Cancel booking result: `04-cancel-result.png`
 
 ## 03-admin-driver-assignment
-- Admin panel booking table
-- Driver assignment success
-- Overlap prevention error message
-- Booking status update
+- [x] Admin panel booking table: `01-admin-panel.png`
+- [x] Driver assignment success: `02-assignment-success.png`
+- [x] Overlap prevention error: `04-overlap-error.png`
+- [x] Booking status update: `03-status-update.png`
 
 ## 04-driver-trips
-- Driver dashboard
-- Assigned trips list
+- [x] Driver dashboard: `01-driver-dashboard.png`
+- [x] Assigned trips list: `02-assigned-trips.png`
 
 ## 05-validation-errors
-- Invalid registration input message
-- Invalid booking date/time message
-- Invalid login/password message
+- [x] Invalid registration input: `01-register-error.png`
+- [x] Invalid booking date/time: `02-booking-error.png`
+- [x] Invalid login/password: `03-login-error.png`
+
+See `README.md` for the full mapping to test cases.

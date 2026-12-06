@@ -87,7 +87,7 @@
 
 {\Huge \textbf{Taxi Booking System} \par}
 \vspace{0.25cm}
-{\Large \textbf{Assessment 2 -- Final Project Report (Individual)} \par}
+{\Large \textbf{Assessment 2: Final Project Report (Individual)} \par}
 \vspace{1cm}
 
 \begin{flushleft}
@@ -122,7 +122,7 @@ I declare that this report and the associated Taxi Booking System implementation
 % ======================================
 \section*{Abstract}
 \addcontentsline{toc}{section}{Abstract}
-This project presents a desktop Taxi Booking System built using Python, Tkinter, and SQLite. The system supports three roles: customer, driver, and administrator. Customers can register, log in, create bookings with pickup/drop-off, date, time, and vehicle type, and manage pending bookings. Administrators can view all bookings, update booking status, and assign drivers. Drivers can log in and view assigned trips. The same service layer is exposed through a text-based menu for the required command-line workflow, while the Tkinter GUI provides an additional graphical interface. The system applies object-oriented design with a layered architecture (UI, services, repositories, models, and database layer). Validation, role-based access, and driver overlap prevention are implemented to improve reliability. Testing includes automated unit tests and manual scenario validation. The project demonstrates core computational thinking concepts, UML-informed design, and a functional software artifact aligned with the CIS093-1 assignment requirements.
+In this project, I built a desktop Taxi Booking System using Python, Tkinter, and SQLite. The system supports three roles: customer, driver, and administrator. Customers can register, log in, create bookings, and manage pending trips. Administrators can view bookings, update status, and assign drivers. Drivers can log in and view assigned trips. Both interfaces, the required text menu and the Tkinter GUI, use the same service layer so behaviour stays consistent. The code is organised in layers (UI, services, repositories, models, and database). I included input validation, role checks, and driver-overlap prevention. Testing combines automated unit tests with manual scenario checks. The final result meets the CIS093-1 assignment requirements.
 
 \newpage
 \tableofcontents
@@ -137,9 +137,9 @@ This project presents a desktop Taxi Booking System built using Python, Tkinter,
 % ======================================
 \section{Introduction}
 % ======================================
-Urban and campus transportation often depends on quick, reliable, and trackable ride bookings. Manual taxi dispatch and paper-based tracking can create delays, scheduling conflicts, and limited visibility for both customers and administrators. This project solves that issue by implementing a standalone Taxi Booking System application.
+Urban and campus transport still often relies on manual dispatch and paper tracking. That leads to delays, booking clashes, and poor visibility for both customers and administrators. I built this standalone Taxi Booking System to solve those issues.
 
-The solution uses Python Tkinter for the graphical user interface and SQLite for persistence \citep{python312,tkinterdocs,sqlite}. A text-based menu is also provided so that the required workflows can be demonstrated without a graphical environment. The application is designed to support realistic workflows: customer account creation and booking, administrator-level trip control and driver assignment, and driver-side trip visibility.
+The application uses Tkinter for the graphical interface and SQLite for persistence \citep{python312,tkinterdocs,sqlite}. It also includes a text menu so the required workflow can run without a GUI. The system covers customer registration and booking, admin control and driver assignment, and driver trip viewing.
 
 % ======================================
 \section{Objectives}
@@ -150,13 +150,13 @@ The solution uses Python Tkinter for the graphical user interface and SQLite for
     \item Implement customer, driver, and admin role-based access.
     \item Persist data reliably using SQLite.
     \item Validate inputs and prevent scheduling conflicts during driver assignment.
-    \item Demonstrate testing evidence for core features.
+    \item Provide testing evidence for the main features.
 \end{itemize}
 
 % ======================================
 \section{Task Description}
 % ======================================
-The brief requires a Python taxi booking system with a text-based menu, persistent storage, UML design, and testing evidence. This implementation provides the required text-based menu and an additional Tkinter GUI. The project requires core operations for customer registration, trip booking, trip management, and administrative control. The final application must be functional, structured, and testable. For this implementation, the system includes:
+The brief requires a Python taxi booking system with a text-based menu, persistent storage, UML design, and testing evidence. I implemented the required text-based workflow and added a Tkinter GUI. The system covers customer registration, trip booking, trip management, and administrative control. It includes:
 
 \begin{itemize}[noitemsep]
     \item Customer registration and authentication.
@@ -170,7 +170,7 @@ The brief requires a Python taxi booking system with a text-based menu, persiste
 \section{Requirement Analysis}
 % ======================================
 
-\subsection{Functional Requirement}
+\subsection{Functional Requirements}
 \begin{enumerate}[label=FR-\arabic*., noitemsep]
     \item Customers shall register with name, address, phone, email, and password.
     \item Customers, drivers, and admins shall log in with role-based access.
@@ -212,27 +212,27 @@ The brief requires a Python taxi booking system with a text-based menu, persiste
 
 \subsection{Use Case Diagram}
 \safeimage{uml/use_case_diagram.png}{Use Case Diagram: Customer, Driver, and Admin Interactions}{fig:usecase}
-Figure \ref{fig:usecase} shows the three actors and their main actions, including customer booking management and administrator driver assignment.
+Figure \ref{fig:usecase} shows the three actors and the actions available to each one, including customer booking management and admin driver assignment.
 
 \subsection{Activity Diagram}
 \safeimage{uml/activity_diagram.png}{Activity Diagram: Booking and Assignment Flow}{fig:activity}
-Figure \ref{fig:activity} shows the booking and assignment flow, including validation and the driver-overlap decision.
+Figure \ref{fig:activity} shows the booking and assignment flow, including validation and the driver-overlap check.
 
 \subsection{Class Diagram}
-\safeimage{uml/class_diagram.png}{Class Diagram: Layered OOP Components}{fig:class}
-Figure \ref{fig:class} shows the layered class structure, with UI, service, repository, model, and database responsibilities separated \citep{fowler2004}.
+\safeimage[0.9\textwidth]{uml/class_diagram.png}{Class Diagram: Layered OOP Components and Repository Inheritance}{fig:class}
+Figure \ref{fig:class} shows the layered class structure, where UI, service, repository, model, and database responsibilities are separated \citep{fowler2004}. The hollow arrows show that \texttt{UserRepository} and \texttt{BookingRepository} inherit from \texttt{BaseRepository}: \texttt{get\_by\_id()} is inherited, and each subclass supplies its own \texttt{\_map\_row()} implementation.
 
 \subsection{Database Design (ERM/ERD)}
 \safeimage[0.97\textwidth]{uml/erd.png}{ERD Overview: Users and Bookings Relationship}{fig:erd}
-Figure \ref{fig:erd} shows the core relationship model. A customer (user role) can create many bookings, while each booking belongs to exactly one customer. Driver assignment is optional at booking creation time and is represented by \texttt{assigned\_driver\_id}.
+Figure \ref{fig:erd} shows the main relationship model. A customer (user role) can create many bookings, and each booking belongs to one customer. Driver assignment is optional when a booking is created and is stored in \texttt{assigned\_driver\_id}.
 
-The ERD also reflects the implemented foreign-key actions from the schema: deleting a customer cascades to that customer's bookings, and deleting an assigned driver sets \texttt{assigned\_driver\_id} to \texttt{NULL}. These rules keep historical bookings valid while maintaining referential integrity.
+The ERD also reflects the foreign-key actions in the schema: deleting a customer cascades to that customer's bookings, and deleting an assigned driver sets \texttt{assigned\_driver\_id} to \texttt{NULL}. These rules preserve historical bookings and maintain referential integrity.
 
 \safeimage[0.95\textwidth]{uml/erd_users.png}{ERD Entity Detail: Users Table}{fig:erd-users}
-Figure \ref{fig:erd-users} expands the \texttt{users} entity with its primary key, unique email constraint, and role field used for role-based access (customer, admin, driver).
+Figure \ref{fig:erd-users} expands the \texttt{users} entity with its primary key, unique email constraint, and role field used for access control (customer, admin, driver).
 
 \safeimage[0.97\textwidth]{uml/erd_bookings.png}{ERD Entity Detail: Bookings Table and Foreign Key Rules}{fig:erd-bookings}
-Figure \ref{fig:erd-bookings} expands the \texttt{bookings} entity, including customer linkage, optional driver linkage, status progression field, and audit timestamps (\texttt{created\_at}, \texttt{updated\_at}).
+Figure \ref{fig:erd-bookings} expands the \texttt{bookings} entity, including customer linkage, optional driver linkage, status field, and audit timestamps (\texttt{created\_at}, \texttt{updated\_at}).
 
 % ======================================
 \section{Physical Database Design}
@@ -308,12 +308,12 @@ Figure \ref{fig:db-bookings-structure} confirms the bookings table, including th
 \end{table}
 
 \safeimage[0.97\textwidth]{db/skeleton_tables_view.png}{SQLite Screenshot: Seeded Skeleton Data (Users and Bookings)}{fig:db-skeleton-data}
-The seeded records provide demonstration customers, drivers, and bookings for testing the workflows described in this report.
+The seeded records provide sample customers, drivers, and bookings for testing the workflows described in this report.
 
 % ======================================
 \section{Data Dictionary}
 % ======================================
-The data dictionary summarises the fields used most often by the service layer; the full schema is included in Appendix C.
+The data dictionary summarises the fields used most often by the service layer. The full schema is included in Appendix C.
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.49\textwidth}@{}}
 \caption{Data Dictionary for Key Fields}\\
 \toprule
@@ -338,7 +338,7 @@ booking.fare\_amount & REAL & Computed fare based on distance and car type. \\
 % ======================================
 \section{Implementation}
 % ======================================
-The project follows a layered implementation to separate concerns and simplify maintenance:
+The implementation uses layers to keep responsibilities clear and maintenance manageable:
 \begin{itemize}[noitemsep]
     \item \textbf{UI layer:} Tkinter views for login, registration, booking, admin, and driver dashboards, plus the text-based CLI menu.
     \item \textbf{Service layer:} business logic for authentication, fare, validation, booking, and assignment rules.
@@ -348,34 +348,30 @@ The project follows a layered implementation to separate concerns and simplify m
 \end{itemize}
 
 \subsection{Design Decisions}
-SQLite was selected because it provides a zero-configuration, file-based database that persists between runs. Tkinter was selected because it is part of the Python standard library and supports a desktop GUI without external dependencies. The service layer centralises validation, fare calculation, and assignment rules so that the GUI and CLI behave consistently. A central theme module and a reusable table widget keep typography, colours, status tags, and empty states consistent across screens. Passwords are stored as PBKDF2 hashes rather than plain text \citep{owasp,sommerville2016}.
+I chose SQLite because it is file-based, needs no server setup, and persists between runs. I chose Tkinter because it is part of the Python standard library and supports a desktop GUI without extra dependencies. The service layer centralises validation, fare calculation, and assignment rules so GUI and CLI behaviour stays consistent. A shared theme module and reusable table widget keep typography, colours, status tags, and empty states consistent across screens. Passwords are stored as PBKDF2 hashes instead of plain text \citep{owasp,sommerville2016}.
 
 \subsection{Development Process and Problems Solved}
-The system was built incrementally: schema and models, repositories, services, GUI/CLI, then tests. The main problems were driver double-booking, duplicated validation, and role-based navigation. Double-booking was solved with a repository query that checks for an existing booking for the same driver, date, and time before assignment. Validation was moved into \texttt{ValidationService} so that every entry point applies the same rules. Role-based navigation is handled by the dashboard classes and the CLI menu, with admin-only actions guarded by role checks. Parameterised SQL, foreign keys, and a trigger for \texttt{updated\_at} protect data integrity. The CLI reuses the same services as the GUI, which reduced duplication and made the required text-based workflow consistent with the graphical one. The GUI was later refined with a shared application bar, a status bar for action feedback, inline validation, a live fare preview, search and status filters, and keyboard shortcuts.
+I built the system incrementally: schema and models first, then repositories, services, GUI/CLI, and tests. The main issues were driver double-booking, repeated validation logic, and role-based navigation. I prevented double-booking with a repository query that checks whether the same driver already has a booking for the same date and time before assignment. I moved validation into \texttt{ValidationService} so every entry point applies the same rules. Role-based navigation is handled by dashboard classes and the CLI menu, and admin-only actions are protected by role checks. Parameterised SQL, foreign keys, and a trigger for \texttt{updated\_at} protect data integrity. The CLI reuses the same services as the GUI, which reduced duplication and kept both interfaces aligned. I later refined the GUI with a shared application bar, status feedback, inline validation, live fare preview, search and status filters, and keyboard shortcuts.
 
-\subsection{Object-Oriented Programming (OOP) Implementation in the Project}
-OOP is applied using class-based services, repositories, and model classes. The four pillars are demonstrated directly in the code:
+\subsection{Object-Oriented Programming (OOP) in this project}
+OOP is used through class-based services, repositories, and models. The four pillars appear directly in the code:
 \begin{itemize}[noitemsep]
     \item \textbf{Encapsulation:} each class keeps its data and behaviour together. \texttt{BaseRepository} stores the connection in \texttt{\_db}, repositories own their SQL, and \texttt{AuthService} keeps password hashing in internal helper methods.
     \item \textbf{Abstraction:} callers use simple operations such as \texttt{get\_by\_id()} or \texttt{create\_booking()} without knowing the SQL, validation, or fare steps behind them.
     \item \textbf{Inheritance:} \texttt{UserRepository} and \texttt{BookingRepository} extend \texttt{BaseRepository}, reusing its constructor and lookup method.
     \item \textbf{Polymorphism:} \texttt{BaseRepository.get\_by\_id()} calls \texttt{self.\_map\_row()}; the runtime object decides whether a \texttt{User} or a \texttt{Booking} is returned.
 \end{itemize}
-Core examples include \texttt{AuthService} for registration and login, \texttt{BookingService} for booking and assignment rules, and the repository classes for persistence.
+Key examples are \texttt{AuthService} for registration and login, \texttt{BookingService} for booking and assignment rules, and repository classes for persistence.
 
 % ======================================
 \section{Computational Thinking}
 % ======================================
-Computational thinking provides a structured way to break down the problem \citep{wing2006}. \\
-\textbf{Decomposition:} The workflow was divided into authentication, booking, assignment, and trip-view subproblems, each handled by a separate service or view. \\
-\textbf{Pattern Recognition:} CRUD operations and role-based menus reuse common repository and validation patterns. \\
-\textbf{Abstraction:} The GUI and CLI call services without knowing SQL; repositories hide database details. \\
-\textbf{Algorithm Design:} Fare calculation, input validation, and driver-overlap checking are implemented as explicit algorithms.
+Computational thinking shaped how the system was designed \citep{wing2006}. I decomposed the problem into authentication, booking, assignment, and trip-view functions, each handled by dedicated services or views. I reused common CRUD and role-based navigation patterns across modules. I kept SQL details inside repositories so GUI and CLI layers can call services at a higher level. Fare calculation, input validation, and driver-overlap checks are implemented as explicit algorithms.
 
 % ======================================
 \section{UI Design}
 % ======================================
-The interface uses a single application shell. A dark navigation bar shows the product name, the signed-in user, and a role badge, while a status bar at the bottom reports the result of each action. Forms validate inline instead of interrupting the user with success pop-ups, and the booking form recalculates the fare estimate as the distance or car type changes. Tables use colour-coded status rows, a selection marker, search and status filters, and an empty-state message when no records match. Keyboard shortcuts support Enter to submit forms, Ctrl+Enter to save a booking, and Esc to return to the dashboard.
+The interface uses a single application shell. A dark navigation bar shows the product name, signed-in user, and role badge. A status bar at the bottom reports the result of each action. Forms validate inline, and the booking form recalculates the fare estimate when distance or car type changes. Tables use colour-coded status rows, a selection marker, search and status filters, and an empty-state message when no records match. Keyboard shortcuts include Enter to submit forms, Ctrl+Enter to save a booking, and Esc to return to the dashboard.
 
 \safeimage{ui/login_screen.png}{Login Screen with Demo Accounts}{fig:ui-login}
 \safeimage{ui/register_screen.png}{Customer Registration Screen}{fig:ui-register}
@@ -385,7 +381,7 @@ The interface uses a single application shell. A dark navigation bar shows the p
 \safeimage{ui/admin_panel.png}{Admin Panel with Selection Marker and Driver Assignment}{fig:ui-admin}
 \safeimage{ui/driver_trips.png}{Driver Assigned Trips with Summary Cards}{fig:ui-driver}
 
-Figures \ref{fig:ui-login} and \ref{fig:ui-register} show the authentication screens, including the show-password control and inline error area. Figure \ref{fig:ui-dashboard} shows the customer summary cards and quick actions. Figure \ref{fig:ui-booking-form} shows live fare estimation, and Figure \ref{fig:ui-booking-list} shows colour-coded statuses with search and filtering. Figure \ref{fig:ui-admin} shows the admin action panel with a clear selection marker, and Figure \ref{fig:ui-driver} shows the driver trip summary and table.
+Figures \ref{fig:ui-login} and \ref{fig:ui-register} show the authentication screens, including the show-password control and inline error area. Figure \ref{fig:ui-dashboard} shows customer summary cards and quick actions. Figure \ref{fig:ui-booking-form} shows live fare estimation, and Figure \ref{fig:ui-booking-list} shows colour-coded statuses with search and filtering. Figure \ref{fig:ui-admin} shows the admin action panel with a clear selection marker, and Figure \ref{fig:ui-driver} shows the driver trip summary and table.
 
 % ======================================
 \section{Testing}
@@ -421,7 +417,7 @@ Total & 15 & Pass \\
 
 \subsection*{Manual Testing Evidence}
 \addcontentsline{toc}{subsection}{Manual Testing Evidence}
-The full manual log is in \texttt{report\_evidence/testing/test-cases-template.md}, with execution details in \texttt{test-execution-log.md}. It covers 11 end-to-end cases, including registration, login failure, booking creation, editing, cancellation, driver assignment, overlap prevention, status updates, driver trip viewing, and the CLI menu. The CLI was also exercised with \texttt{uv run -m app.main --cli}; the captured session is in \texttt{report\_evidence/testing/cli-smoke-test.txt}.
+The full manual log is in \texttt{report\_evidence/testing/test-cases-template.md}, with execution details in \texttt{test-execution-log.md}. It covers 11 end-to-end cases: registration, login failure, booking creation, editing, cancellation, driver assignment, overlap prevention, status updates, driver trip viewing, and the CLI menu. I also ran the CLI with \texttt{uv run -m app.main --cli}; the captured session is in \texttt{report\_evidence/testing/cli-smoke-test.txt}.
 
 \begin{table}[H]
 \centering
@@ -439,17 +435,17 @@ TC-09 & Driver trip view; assigned trips displayed for the driver & Pass \\
 \end{tabularx}
 \end{table}
 
-The automated suite covers authentication, booking lifecycle, fare calculation, validation, and overlap prevention. Manual checks covered the remaining user-facing workflows, and all checks passed. The main limitation is that overlap detection compares exact date and time slots rather than full time ranges, and UI behaviour is checked manually rather than through automated UI tests.
+The automated suite covers authentication, booking lifecycle, fare calculation, validation, and overlap prevention. Manual checks covered the remaining user-facing workflows, and all checks passed. The main limitation is that overlap detection compares exact date and time slots rather than full time ranges. UI behaviour was also checked manually rather than through automated UI tests.
 
 % ======================================
 \section{Analysis}
 % ======================================
-The implementation achieved the target requirements for role separation, booking operations, and assignment control. The layered architecture improved readability and testability, reflected by successful automated test execution. What went well was the separation of concerns: the same services support both the GUI and CLI, and unit tests exercise business rules without needing a display. The main challenges were keeping validation consistent and preventing driver double-booking. The primary design trade-off is a simplified overlap rule (same date and time slot), which is practical for coursework but can be expanded to full time-range conflict detection in future versions. A future iteration could also add password reset and automated UI tests. SQLite-based persistence provides a lightweight local storage model suited for this scale \citep{sqlite}.
+The implementation met the assignment requirements for role separation, booking operations, and assignment control. The layered structure improved readability and testability, and the automated tests passed. The shared service layer worked well because it supports both GUI and CLI workflows, while unit tests validate business rules without a display. The hardest parts were keeping validation consistent and preventing driver double-booking. The main trade-off is the simplified overlap rule based on exact date and time slots. That is acceptable for this coursework, but a future version could support full time-range conflict detection. Other future improvements include password reset and automated UI tests. SQLite remains a lightweight storage option that fits this project scale \citep{sqlite}.
 
 % ======================================
 \section{Conclusion}
 % ======================================
-The Taxi Booking System meets the core assignment goals through a functional Python application backed by SQLite, with both a text-based menu and a Tkinter GUI. The system demonstrates OOP design, computational thinking, UML-aligned modelling, and validated behaviour through testing. It provides a complete educational artifact that can be demonstrated, discussed, and extended.
+The Taxi Booking System meets the assignment goals through a functional Python application backed by SQLite, with both a text-based menu and a Tkinter GUI. The project shows OOP design, computational thinking, UML-aligned modelling, and tested behaviour. It is a complete coursework implementation that can be demonstrated and extended.
 
 % ======================================
 \section{References}
