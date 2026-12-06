@@ -1,12 +1,14 @@
 from __future__ import annotations
 
-from app.db.connection import Database
 from app.models.booking import Booking
+from app.repositories.base import BaseRepository
 
 
-class BookingRepository:
-    def __init__(self, db: Database):
-        self.db = db
+class BookingRepository(BaseRepository):
+    table_name = "bookings"
+
+    def _map_row(self, row) -> Booking:
+        return Booking.from_row(row)
 
     def create_booking(
         self,
@@ -19,7 +21,7 @@ class BookingRepository:
         car_type: str,
         fare_amount: float,
     ) -> Booking:
-        booking_id = self.db.execute(
+        booking_id = self._db.execute(
             """
             INSERT INTO bookings (
                 user_id, pickup_location, dropoff_location,
@@ -44,12 +46,8 @@ class BookingRepository:
             raise RuntimeError("Failed to create booking")
         return booking
 
-    def get_by_id(self, booking_id: int) -> Booking | None:
-        row = self.db.fetch_one("SELECT * FROM bookings WHERE id = ?", (booking_id,))
-        return Booking.from_row(row) if row else None
-
     def list_by_user(self, user_id: int) -> list[Booking]:
-        rows = self.db.fetch_all(
+        rows = self._db.fetch_all(
             """
             SELECT
                 b.*,
@@ -62,10 +60,10 @@ class BookingRepository:
             """,
             (user_id,),
         )
-        return [Booking.from_row(row) for row in rows]
+        return [self._map_row(row) for row in rows]
 
     def list_all_with_user(self) -> list[Booking]:
-        rows = self.db.fetch_all(
+        rows = self._db.fetch_all(
             """
             SELECT
                 b.*,
@@ -79,10 +77,10 @@ class BookingRepository:
             ORDER BY b.created_at DESC
             """
         )
-        return [Booking.from_row(row) for row in rows]
+        return [self._map_row(row) for row in rows]
 
     def list_assigned_to_driver(self, driver_id: int) -> list[Booking]:
-        rows = self.db.fetch_all(
+        rows = self._db.fetch_all(
             """
             SELECT
                 b.*,
@@ -98,10 +96,10 @@ class BookingRepository:
             """,
             (driver_id,),
         )
-        return [Booking.from_row(row) for row in rows]
+        return [self._map_row(row) for row in rows]
 
     def update_status(self, booking_id: int, status: str) -> bool:
-        row_count = self.db.execute_non_query(
+        row_count = self._db.execute_non_query(
             """
             UPDATE bookings
             SET booking_status = ?, updated_at = CURRENT_TIMESTAMP
@@ -123,7 +121,7 @@ class BookingRepository:
         car_type: str,
         fare_amount: float,
     ) -> bool:
-        row_count = self.db.execute_non_query(
+        row_count = self._db.execute_non_query(
             """
             UPDATE bookings
             SET
@@ -155,7 +153,7 @@ class BookingRepository:
         return row_count > 0
 
     def assign_driver(self, booking_id: int, driver_id: int) -> bool:
-        row_count = self.db.execute_non_query(
+        row_count = self._db.execute_non_query(
             """
             UPDATE bookings
             SET assigned_driver_id = ?, updated_at = CURRENT_TIMESTAMP
@@ -189,7 +187,7 @@ class BookingRepository:
             query += " AND id != ?"
             params = (driver_id, scheduled_date, scheduled_time, exclude_booking_id)
 
-        row = self.db.fetch_one(query, params)
+        row = self._db.fetch_one(query, params)
         if row is None:
             return False
         return row["booking_count"] > 0

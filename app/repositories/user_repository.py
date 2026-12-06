@@ -1,13 +1,15 @@
 from __future__ import annotations
 
-from app.db.connection import Database
 from app.models.user import User
+from app.repositories.base import BaseRepository
 from app.utils.constants import ROLE_DRIVER
 
 
-class UserRepository:
-    def __init__(self, db: Database):
-        self.db = db
+class UserRepository(BaseRepository):
+    table_name = "users"
+
+    def _map_row(self, row) -> User:
+        return User.from_row(row)
 
     def create_user(
         self,
@@ -18,29 +20,25 @@ class UserRepository:
         password_hash: str,
         role: str,
     ) -> User:
-        user_id = self.db.execute(
+        user_id = self._db.execute(
             """
             INSERT INTO users (full_name, address, phone, email, password_hash, role)
             VALUES (?, ?, ?, ?, ?, ?)
             """,
             (full_name, address, phone, email, password_hash, role),
         )
-        user = self.find_by_id(user_id)
+        user = self.get_by_id(user_id)
         if user is None:
             raise RuntimeError("Failed to create user")
         return user
 
     def find_by_email(self, email: str) -> User | None:
-        row = self.db.fetch_one("SELECT * FROM users WHERE email = ?", (email,))
-        return User.from_row(row) if row else None
-
-    def find_by_id(self, user_id: int) -> User | None:
-        row = self.db.fetch_one("SELECT * FROM users WHERE id = ?", (user_id,))
-        return User.from_row(row) if row else None
+        row = self._db.fetch_one("SELECT * FROM users WHERE email = ?", (email,))
+        return self._map_row(row) if row else None
 
     def list_drivers(self) -> list[User]:
-        rows = self.db.fetch_all(
+        rows = self._db.fetch_all(
             "SELECT * FROM users WHERE role = ? ORDER BY full_name ASC",
             (ROLE_DRIVER,),
         )
-        return [User.from_row(row) for row in rows]
+        return [self._map_row(row) for row in rows]

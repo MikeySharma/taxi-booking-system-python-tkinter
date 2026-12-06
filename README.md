@@ -28,8 +28,13 @@ app/
   repositories/
   db/
   utils/
+docs/
 tests/
 ```
+
+## OOP Guide
+
+A student-friendly walkthrough of the four OOP pillars, the request flow, and likely viva questions is in [docs/OOP_GUIDE.md](docs/OOP_GUIDE.md).
 
 ## Run the Application
 

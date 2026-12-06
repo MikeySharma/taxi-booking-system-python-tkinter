@@ -147,7 +147,7 @@ class BookingService:
         if self.user_repo is None:
             return False, "User repository is not configured."
 
-        driver = self.user_repo.find_by_id(driver_id)
+        driver = self.user_repo.get_by_id(driver_id)
         if driver is None or driver.role != ROLE_DRIVER:
             return False, "Selected driver is invalid."
 

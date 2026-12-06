@@ -354,12 +354,14 @@ SQLite was selected because it provides a zero-configuration, file-based databas
 The system was built incrementally: schema and models, repositories, services, GUI/CLI, then tests. The main problems were driver double-booking, duplicated validation, and role-based navigation. Double-booking was solved with a repository query that checks for an existing booking for the same driver, date, and time before assignment. Validation was moved into \texttt{ValidationService} so that every entry point applies the same rules. Role-based navigation is handled by the dashboard classes and the CLI menu, with admin-only actions guarded by role checks. Parameterised SQL, foreign keys, and a trigger for \texttt{updated\_at} protect data integrity. The CLI reuses the same services as the GUI, which reduced duplication and made the required text-based workflow consistent with the graphical one. The GUI was later refined with a shared application bar, a status bar for action feedback, inline validation, a live fare preview, search and status filters, and keyboard shortcuts.
 
 \subsection{Object-Oriented Programming (OOP) Implementation in the Project}
-OOP is applied using class-based services, repositories, and model classes. Encapsulation is used to keep SQL operations inside repositories and business rules inside services. This avoids direct database manipulation from UI code. Core examples include:
+OOP is applied using class-based services, repositories, and model classes. The four pillars are demonstrated directly in the code:
 \begin{itemize}[noitemsep]
-    \item \texttt{AuthService} for registration, password hashing, and login.
-    \item \texttt{BookingService} for booking creation, updates, cancellation, status management, and driver assignment.
-    \item \texttt{UserRepository}/\texttt{BookingRepository} for data persistence.
+    \item \textbf{Encapsulation:} each class keeps its data and behaviour together. \texttt{BaseRepository} stores the connection in \texttt{\_db}, repositories own their SQL, and \texttt{AuthService} keeps password hashing in internal helper methods.
+    \item \textbf{Abstraction:} callers use simple operations such as \texttt{get\_by\_id()} or \texttt{create\_booking()} without knowing the SQL, validation, or fare steps behind them.
+    \item \textbf{Inheritance:} \texttt{UserRepository} and \texttt{BookingRepository} extend \texttt{BaseRepository}, reusing its constructor and lookup method.
+    \item \textbf{Polymorphism:} \texttt{BaseRepository.get\_by\_id()} calls \texttt{self.\_map\_row()}; the runtime object decides whether a \texttt{User} or a \texttt{Booking} is returned.
 \end{itemize}
+Core examples include \texttt{AuthService} for registration and login, \texttt{BookingService} for booking and assignment rules, and the repository classes for persistence.
 
 % ======================================
 \section{Computational Thinking}

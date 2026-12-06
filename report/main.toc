@@ -22,11 +22,11 @@
 \contentsline {subsection}{\numberline {8.2}Development Process and Problems Solved}{11}{subsection.49}%
 \contentsline {subsection}{\numberline {8.3}Object-Oriented Programming (OOP) Implementation in the Project}{12}{subsection.50}%
 \contentsline {section}{\numberline {9}Computational Thinking}{12}{section.51}%
-\contentsline {section}{\numberline {10}UI Design}{12}{section.52}%
-\contentsline {section}{\numberline {11}Testing}{16}{section.60}%
-\contentsline {subsection}{Automated Tests}{16}{section*.61}%
+\contentsline {section}{\numberline {10}UI Design}{13}{section.52}%
+\contentsline {section}{\numberline {11}Testing}{17}{section.60}%
+\contentsline {subsection}{Automated Tests}{17}{section*.61}%
 \contentsline {subsection}{Manual Testing Evidence}{17}{section*.65}%
-\contentsline {section}{\numberline {12}Analysis}{17}{section.67}%
+\contentsline {section}{\numberline {12}Analysis}{18}{section.67}%
 \contentsline {section}{\numberline {13}Conclusion}{18}{section.68}%
 \contentsline {section}{\numberline {14}References}{18}{section.69}%
 \contentsline {section}{\numberline {15}Appendix}{19}{section.71}%
