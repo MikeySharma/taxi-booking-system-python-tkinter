@@ -63,6 +63,7 @@ class LoginView(ttk.Frame):
             body,
             text=(
                 "Customer: alice@student.local / Alice@123\n"
+                "Driver: driver1@taxi.local / Driver@123\n"
                 "Admin: admin@taxi.local / Admin@123"
             ),
             style="Hint.TLabel",
