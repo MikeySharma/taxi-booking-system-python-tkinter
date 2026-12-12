@@ -1,0 +1,24 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}
+\node[draw=black!70, rounded corners=2pt, fill=white, align=left, inner sep=8pt, text width=12.4cm] {
+\textbf{Entity: bookings}\\[2pt]
+\texttt{id : INTEGER (PK, AUTOINCREMENT)}\\
+\texttt{user\_id : INTEGER (FK $\rightarrow$ users.id, NOT NULL)}\\
+\texttt{assigned\_driver\_id : INTEGER (FK $\rightarrow$ users.id, NULL)}\\
+\texttt{pickup\_location : VARCHAR(120) (NOT NULL)}\\
+\texttt{dropoff\_location : VARCHAR(120) (NOT NULL)}\\
+\texttt{scheduled\_date : DATE (NOT NULL)}\\
+\texttt{scheduled\_time : TIME (NOT NULL)}\\
+\texttt{distance\_km : REAL (NOT NULL, CHECK($>$0))}\\
+\texttt{car\_type : VARCHAR(20) (NOT NULL)}\\
+\texttt{fare\_amount : NUMERIC(10,2) (NOT NULL)}\\
+\texttt{booking\_status : VARCHAR(20) (NOT NULL, DEFAULT pending)}\\
+\texttt{created\_at : DATETIME (NOT NULL, DEFAULT CURRENT\_TIMESTAMP)}\\
+\texttt{updated\_at : DATETIME (NOT NULL, DEFAULT CURRENT\_TIMESTAMP)}
+};
+\end{tikzpicture}
+\end{document}
+

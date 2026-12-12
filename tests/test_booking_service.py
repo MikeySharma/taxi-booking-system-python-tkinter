@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 from app.db.connection import Database
@@ -13,6 +14,10 @@ from app.services.fare_service import FareService
 
 
 class TestBookingService(unittest.TestCase):
+    @staticmethod
+    def _future_date(days: int) -> str:
+        return (date.today() + timedelta(days=days)).isoformat()
+
     def setUp(self):
         self.tmp_dir = tempfile.TemporaryDirectory()
         self.db_path = Path(self.tmp_dir.name) / "booking_test.db"
@@ -57,7 +62,7 @@ class TestBookingService(unittest.TestCase):
             self.user1.id,
             "Campus",
             "Airport",
-            "2026-12-20",
+            self._future_date(1),
             "10:00",
             "10",
             "Standard",
@@ -73,7 +78,7 @@ class TestBookingService(unittest.TestCase):
             self.user1.id,
             "Campus",
             "Airport",
-            "2026-12-20",
+            self._future_date(1),
             "11:00",
             "8",
             "Standard",
@@ -85,11 +90,14 @@ class TestBookingService(unittest.TestCase):
         self.assertIn("cannot cancel", msg.lower())
 
     def test_update_pending_booking(self):
+        original_date = self._future_date(2)
+        updated_date = self._future_date(3)
+
         ok, _, booking = self.booking_service.create_booking(
             self.user1.id,
             "Campus",
             "Airport",
-            "2026-12-21",
+            original_date,
             "08:00",
             "8",
             "Standard",
@@ -101,7 +109,7 @@ class TestBookingService(unittest.TestCase):
             booking.id,
             "Campus",
             "City Center",
-            "2026-12-21",
+            updated_date,
             "09:00",
             "12",
             "Premium",
@@ -112,11 +120,13 @@ class TestBookingService(unittest.TestCase):
         self.assertEqual(updated.car_type, "Premium")
 
     def test_driver_overlap_prevented_on_assignment(self):
+        booking_date = self._future_date(4)
+
         ok1, _, booking1 = self.booking_service.create_booking(
             self.user1.id,
             "Campus",
             "Airport",
-            "2026-12-22",
+            booking_date,
             "10:00",
             "7",
             "Standard",
@@ -125,7 +135,7 @@ class TestBookingService(unittest.TestCase):
             self.user2.id,
             "Mall",
             "Hospital",
-            "2026-12-22",
+            booking_date,
             "10:00",
             "5",
             "Standard",
@@ -139,6 +149,77 @@ class TestBookingService(unittest.TestCase):
         ok, msg = self.booking_service.assign_driver(booking2.id, self.driver.id)
         self.assertFalse(ok)
         self.assertIn("same date and time", msg.lower())
+
+    def test_cannot_assign_driver_to_completed_booking(self):
+        booking_date = self._future_date(5)
+
+        ok, _, booking = self.booking_service.create_booking(
+            self.user1.id,
+            "Campus",
+            "Airport",
+            booking_date,
+            "10:00",
+            "6",
+            "Standard",
+        )
+        self.assertTrue(ok)
+        self.assertIsNotNone(booking)
+
+        assigned, _ = self.booking_service.assign_driver(booking.id, self.driver.id)
+        self.assertTrue(assigned)
+
+        updated, _ = self.booking_service.admin_update_status(booking.id, "confirmed")
+        self.assertTrue(updated)
+
+        updated, _ = self.booking_service.admin_update_status(booking.id, "completed")
+        self.assertTrue(updated)
+
+        assign_ok, msg = self.booking_service.assign_driver(booking.id, self.driver.id)
+        self.assertFalse(assign_ok)
+        self.assertIn("completed booking", msg.lower())
+
+    def test_cannot_confirm_without_assigned_driver(self):
+        ok, _, booking = self.booking_service.create_booking(
+            self.user1.id,
+            "Campus",
+            "Airport",
+            self._future_date(2),
+            "10:00",
+            "6",
+            "Standard",
+        )
+        self.assertTrue(ok)
+        self.assertIsNotNone(booking)
+
+        status_ok, msg = self.booking_service.admin_update_status(booking.id, "confirmed")
+        self.assertFalse(status_ok)
+        self.assertIn("assign a driver", msg.lower())
+
+    def test_invalid_status_transition_from_completed_to_pending(self):
+        ok, _, booking = self.booking_service.create_booking(
+            self.user1.id,
+            "Campus",
+            "Airport",
+            self._future_date(3),
+            "10:00",
+            "6",
+            "Standard",
+        )
+        self.assertTrue(ok)
+        self.assertIsNotNone(booking)
+
+        assigned, _ = self.booking_service.assign_driver(booking.id, self.driver.id)
+        self.assertTrue(assigned)
+
+        confirmed, _ = self.booking_service.admin_update_status(booking.id, "confirmed")
+        self.assertTrue(confirmed)
+
+        completed, _ = self.booking_service.admin_update_status(booking.id, "completed")
+        self.assertTrue(completed)
+
+        reverted, msg = self.booking_service.admin_update_status(booking.id, "pending")
+        self.assertFalse(reverted)
+        self.assertIn("invalid status transition", msg.lower())
 
 
 if __name__ == "__main__":

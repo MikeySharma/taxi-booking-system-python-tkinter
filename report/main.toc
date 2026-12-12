@@ -12,25 +12,25 @@
 \contentsline {subsection}{\numberline {5.2}Activity Diagram}{4}{subsection.28}%
 \contentsline {subsection}{\numberline {5.3}Class Diagram}{5}{subsection.30}%
 \contentsline {subsection}{\numberline {5.4}Database Design (ERM/ERD)}{6}{subsection.32}%
-\contentsline {section}{\numberline {6}Physical Database Design}{8}{section.36}%
-\contentsline {subsection}{\numberline {6.1}User's Database Design}{8}{subsection.37}%
+\contentsline {section}{\numberline {6}Physical Database Design}{7}{section.36}%
+\contentsline {subsection}{\numberline {6.1}User's Database Design}{7}{subsection.37}%
 \contentsline {subsection}{\numberline {6.2}Booking's Database Design}{9}{subsection.40}%
 \contentsline {subsection}{\numberline {6.3}Skeleton Tables}{10}{subsection.43}%
-\contentsline {section}{\numberline {7}Data Dictionary}{10}{section.46}%
-\contentsline {section}{\numberline {8}Implementation}{11}{section.47}%
-\contentsline {subsection}{\numberline {8.1}Design Decisions}{11}{subsection.48}%
-\contentsline {subsection}{\numberline {8.2}Development Process and Problems Solved}{11}{subsection.49}%
-\contentsline {subsection}{\numberline {8.3}Object-Oriented Programming (OOP) in this project}{12}{subsection.50}%
-\contentsline {section}{\numberline {9}Computational Thinking}{12}{section.51}%
-\contentsline {section}{\numberline {10}UI Design}{12}{section.52}%
-\contentsline {section}{\numberline {11}Testing}{16}{section.60}%
-\contentsline {subsection}{Automated Tests}{16}{section*.61}%
-\contentsline {subsection}{Manual Testing Evidence}{17}{section*.65}%
-\contentsline {section}{\numberline {12}Analysis}{17}{section.67}%
-\contentsline {section}{\numberline {13}Conclusion}{18}{section.68}%
-\contentsline {section}{\numberline {14}References}{18}{section.69}%
-\contentsline {section}{\numberline {15}Appendix}{18}{section.71}%
-\contentsline {subsection}{Appendix A: Project Structure Snapshot}{18}{section*.72}%
-\contentsline {subsection}{Appendix B: Key Implementation Excerpt (Booking Service)}{19}{section*.83}%
-\contentsline {subsection}{Appendix C: SQL Schema Excerpt}{23}{section*.268}%
-\contentsline {subsection}{Appendix D: Unit Test Output}{24}{section*.307}%
+\contentsline {section}{\numberline {7}Data Dictionary}{11}{section.46}%
+\contentsline {section}{\numberline {8}Implementation}{12}{section.47}%
+\contentsline {subsection}{\numberline {8.1}Design Decisions}{12}{subsection.48}%
+\contentsline {subsection}{\numberline {8.2}Development Process and Problems Solved}{12}{subsection.49}%
+\contentsline {subsection}{\numberline {8.3}Object-Oriented Programming (OOP) Implementation}{13}{subsection.50}%
+\contentsline {section}{\numberline {9}Computational Thinking}{13}{section.52}%
+\contentsline {section}{\numberline {10}UI Design}{14}{section.53}%
+\contentsline {section}{\numberline {11}Testing}{18}{section.61}%
+\contentsline {subsection}{Automated Tests}{18}{section*.62}%
+\contentsline {subsection}{Manual Testing Evidence}{18}{section*.66}%
+\contentsline {section}{\numberline {12}Analysis}{19}{section.68}%
+\contentsline {section}{\numberline {13}Conclusion}{19}{section.69}%
+\contentsline {section}{\numberline {14}References}{20}{section.70}%
+\contentsline {section}{\numberline {15}Appendix}{20}{section.72}%
+\contentsline {subsection}{Appendix A: Project Structure Snapshot}{20}{section*.73}%
+\contentsline {subsection}{Appendix B: Key Implementation Excerpt (Booking Service)}{20}{section*.84}%
+\contentsline {subsection}{Appendix C: SQL Schema Excerpt}{26}{section*.298}%
+\contentsline {subsection}{Appendix D: Unit Test Output}{26}{section*.337}%

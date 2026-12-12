@@ -54,6 +54,9 @@ class ValidationService:
         car_type: str,
         allowed_car_types: list[str],
     ) -> tuple[bool, str, float | None]:
+        scheduled_date_clean = scheduled_date.strip()
+        scheduled_time_clean = scheduled_time.strip()
+
         if not pickup_location.strip():
             return False, "Pickup location is required.", None
         if not dropoff_location.strip():
@@ -62,14 +65,21 @@ class ValidationService:
             return False, "Pickup and drop-off locations must be different.", None
 
         try:
-            datetime.strptime(scheduled_date.strip(), "%Y-%m-%d")
+            datetime.strptime(scheduled_date_clean, "%Y-%m-%d")
         except ValueError:
             return False, "Date must be in YYYY-MM-DD format.", None
 
         try:
-            datetime.strptime(scheduled_time.strip(), "%H:%M")
+            datetime.strptime(scheduled_time_clean, "%H:%M")
         except ValueError:
             return False, "Time must be in HH:MM (24-hour) format.", None
+
+        scheduled_at = datetime.strptime(
+            f"{scheduled_date_clean} {scheduled_time_clean}",
+            "%Y-%m-%d %H:%M",
+        )
+        if scheduled_at < datetime.now():
+            return False, "Booking date/time must be in the future.", None
 
         try:
             distance_km = float(distance_text)

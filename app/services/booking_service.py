@@ -7,6 +7,8 @@ from app.services.fare_service import FareService
 from app.services.validation_service import ValidationService
 from app.utils.constants import (
     BOOKING_CANCELLED,
+    BOOKING_CONFIRMED,
+    BOOKING_COMPLETED,
     BOOKING_PENDING,
     BOOKING_STATUSES,
     CAR_TYPES,
@@ -156,6 +158,8 @@ class BookingService:
             return False, "Booking not found."
         if booking.booking_status == BOOKING_CANCELLED:
             return False, "Cannot assign driver to a cancelled booking."
+        if booking.booking_status == BOOKING_COMPLETED:
+            return False, "Cannot assign driver to a completed booking."
 
         has_overlap = self.booking_repo.has_driver_overlap(
             driver_id=driver_id,
@@ -175,9 +179,34 @@ class BookingService:
         return True, "Driver assigned successfully."
 
     def admin_update_status(self, booking_id: int, status: str) -> tuple[bool, str]:
+        status = status.strip().lower()
         if status not in BOOKING_STATUSES:
             return False, "Invalid booking status."
+
+        booking = self.booking_repo.get_by_id(booking_id)
+        if booking is None:
+            return False, "Booking not found."
+
+        if not self._is_valid_status_transition(booking.booking_status, status):
+            return (
+                False,
+                f"Invalid status transition from {booking.booking_status} to {status}.",
+            )
+
+        if status in (BOOKING_CONFIRMED, BOOKING_COMPLETED) and booking.assigned_driver_id is None:
+            return False, "Assign a driver before confirming or completing the booking."
+
         updated = self.booking_repo.update_status(booking_id, status)
         if not updated:
             return False, "Booking not found."
         return True, "Booking status updated."
+
+    @staticmethod
+    def _is_valid_status_transition(current_status: str, new_status: str) -> bool:
+        allowed_transitions = {
+            BOOKING_PENDING: {BOOKING_PENDING, BOOKING_CONFIRMED, BOOKING_CANCELLED},
+            BOOKING_CONFIRMED: {BOOKING_CONFIRMED, BOOKING_COMPLETED, BOOKING_CANCELLED},
+            BOOKING_COMPLETED: {BOOKING_COMPLETED},
+            BOOKING_CANCELLED: {BOOKING_CANCELLED},
+        }
+        return new_status in allowed_transitions.get(current_status, set())

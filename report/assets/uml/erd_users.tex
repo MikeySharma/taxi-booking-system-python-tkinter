@@ -1,0 +1,19 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}
+\node[draw=black!70, rounded corners=2pt, fill=white, align=left, inner sep=8pt, text width=11.8cm] {
+\textbf{Entity: users}\\[2pt]
+\texttt{id : INTEGER (PK, AUTOINCREMENT)}\\
+\texttt{full\_name : VARCHAR(100) (NOT NULL)}\\
+\texttt{address : VARCHAR(255) (NOT NULL)}\\
+\texttt{phone : VARCHAR(15) (NOT NULL)}\\
+\texttt{email : VARCHAR(255) (NOT NULL, UNIQUE)}\\
+\texttt{password\_hash : VARCHAR(255) (NOT NULL)}\\
+\texttt{role : VARCHAR(20) (NOT NULL)}\\
+\texttt{created\_at : DATETIME (NOT NULL, DEFAULT CURRENT\_TIMESTAMP)}
+};
+\end{tikzpicture}
+\end{document}
+

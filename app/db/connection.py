@@ -50,16 +50,16 @@ class Database:
     def _ensure_backward_compatible_schema(self, conn: sqlite3.Connection) -> None:
         # Existing databases from earlier versions may miss these columns.
         if not self._column_exists(conn, "users", "address"):
-            conn.execute("ALTER TABLE users ADD COLUMN address TEXT NOT NULL DEFAULT 'N/A'")
+            conn.execute("ALTER TABLE users ADD COLUMN address VARCHAR(255) NOT NULL DEFAULT 'N/A'")
 
         if not self._column_exists(conn, "bookings", "scheduled_date"):
             conn.execute(
-                "ALTER TABLE bookings ADD COLUMN scheduled_date TEXT NOT NULL DEFAULT '1970-01-01'"
+                "ALTER TABLE bookings ADD COLUMN scheduled_date DATE NOT NULL DEFAULT '1970-01-01'"
             )
 
         if not self._column_exists(conn, "bookings", "scheduled_time"):
             conn.execute(
-                "ALTER TABLE bookings ADD COLUMN scheduled_time TEXT NOT NULL DEFAULT '00:00'"
+                "ALTER TABLE bookings ADD COLUMN scheduled_time TIME NOT NULL DEFAULT '00:00'"
             )
 
         if not self._column_exists(conn, "bookings", "assigned_driver_id"):

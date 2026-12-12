@@ -248,13 +248,13 @@ Figure \ref{fig:erd-bookings} expands the \texttt{bookings} entity, including cu
 \textbf{Column} & \textbf{Type} & \textbf{Constraint} & \textbf{Description} \\
 \midrule
 id & INTEGER & PK, AUTOINCREMENT & Unique user identifier \\
-full\_name & TEXT & NOT NULL & User full name \\
-address & TEXT & NOT NULL & User address \\
-phone & TEXT & NOT NULL & Contact number \\
-email & TEXT & NOT NULL, UNIQUE & Login email \\
-password\_hash & TEXT & NOT NULL & Hashed password \\
-role & TEXT & NOT NULL & user/admin/driver \\
-created\_at & TEXT & NOT NULL & Account creation timestamp \\
+full\_name & VARCHAR(100) & NOT NULL & User full name \\
+address & VARCHAR(255) & NOT NULL & User address \\
+phone & VARCHAR(15) & NOT NULL & Contact number \\
+email & VARCHAR(255) & NOT NULL, UNIQUE & Login email \\
+password\_hash & VARCHAR(255) & NOT NULL & Hashed password \\
+role & VARCHAR(20) & NOT NULL & user/admin/driver \\
+created\_at & DATETIME & NOT NULL & Account creation timestamp \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -274,16 +274,16 @@ Figure \ref{fig:db-users-structure} confirms the users table columns and constra
 id & INTEGER & PK, AUTOINCREMENT & Unique booking identifier \\
 user\_id & INTEGER & FK, NOT NULL & Booking owner (customer) \\
 assigned\_driver\_id & INTEGER & FK, NULL & Driver assigned by admin \\
-pickup\_location & TEXT & NOT NULL & Pickup point \\
-dropoff\_location & TEXT & NOT NULL & Drop-off point \\
-scheduled\_date & TEXT & NOT NULL & Booking date (YYYY-MM-DD) \\
-scheduled\_time & TEXT & NOT NULL & Booking time (HH:MM) \\
+pickup\_location & VARCHAR(120) & NOT NULL & Pickup point \\
+dropoff\_location & VARCHAR(120) & NOT NULL & Drop-off point \\
+scheduled\_date & DATE & NOT NULL & Booking date (YYYY-MM-DD) \\
+scheduled\_time & TIME & NOT NULL & Booking time (HH:MM) \\
 distance\_km & REAL & NOT NULL, CHECK $>$ 0 & Trip distance \\
-car\_type & TEXT & NOT NULL & Vehicle category \\
-fare\_amount & REAL & NOT NULL & Calculated fare \\
-booking\_status & TEXT & NOT NULL & pending, confirmed, completed, cancelled \\
-created\_at & TEXT & NOT NULL & Creation timestamp \\
-updated\_at & TEXT & NOT NULL & Last update timestamp \\
+car\_type & VARCHAR(20) & NOT NULL & Vehicle category \\
+fare\_amount & NUMERIC(10,2) & NOT NULL & Calculated fare \\
+booking\_status & VARCHAR(20) & NOT NULL & pending, confirmed, completed, cancelled \\
+created\_at & DATETIME & NOT NULL & Creation timestamp \\
+updated\_at & DATETIME & NOT NULL & Last update timestamp \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -325,13 +325,13 @@ The data dictionary summarises the fields used most often by the service layer. 
 \midrule
 \endhead
 user.id & INTEGER & Primary key for each user record. \\
-user.role & TEXT & Role name controlling permissions (user/admin/driver). \\
+user.role & VARCHAR(20) & Role name controlling permissions (user/admin/driver). \\
 booking.user\_id & INTEGER & Customer linked to the booking. \\
 booking.assigned\_driver\_id & INTEGER & Driver assigned by admin. \\
-booking.scheduled\_date & TEXT & Date of travel (YYYY-MM-DD). \\
-booking.scheduled\_time & TEXT & Time of travel (HH:MM). \\
-booking.booking\_status & TEXT & Current state of booking workflow. \\
-booking.fare\_amount & REAL & Computed fare based on distance and car type. \\
+booking.scheduled\_date & DATE & Date of travel (YYYY-MM-DD). \\
+booking.scheduled\_time & TIME & Time of travel (HH:MM). \\
+booking.booking\_status & VARCHAR(20) & Current state of booking workflow. \\
+booking.fare\_amount & NUMERIC(10,2) & Computed fare based on distance and car type. \\
 \bottomrule
 \end{longtable}
 
@@ -348,25 +348,54 @@ The implementation uses layers to keep responsibilities clear and maintenance si
 \end{itemize}
 
 \subsection{Design Decisions}
-SQLite was selected because it is file-based, needs no server setup, and persists between runs. Tkinter was selected because it is part of the Python standard library and supports a desktop GUI without extra dependencies. The service layer centralises validation, fare calculation, and assignment rules so GUI and CLI behaviour stays consistent. A shared theme module and reusable table widget keep typography, colours, status tags, and empty states consistent across screens. Passwords are stored as PBKDF2 hashes instead of plain text \citep{owasp,sommerville2016}.
+SQLite was selected because it is file-based, needs no server setup, and persists between runs. Tkinter was selected because it is part of the Python standard library and supports a desktop GUI without extra dependencies. The service layer centralises validation, fare calculation, and assignment rules so GUI and CLI behaviour stays consistent. A shared theme module and reusable table widget keep typography, colours, status tags, and empty states consistent across screens. The schema uses \texttt{VARCHAR} for bounded text fields (name, email, phone, location, and status values) and temporal types (\texttt{DATE}, \texttt{TIME}, \texttt{DATETIME}) for scheduling and audit timestamps, while remaining compatible with SQLite affinity rules. Passwords are stored as PBKDF2 hashes instead of plain text \citep{owasp,sommerville2016}.
 
 \subsection{Development Process and Problems Solved}
-The system was built incrementally: schema and models first, then repositories, services, GUI/CLI, and tests. The main issues were driver double-booking, repeated validation logic, and role-based navigation. Double-booking is prevented by a repository query that checks whether the same driver already has a booking at the same date and time before assignment. Validation was moved into \texttt{ValidationService} so every entry point applies the same rules. Role-based navigation is handled by dashboard classes and the CLI menu, and admin-only actions are protected by role checks. Parameterised SQL, foreign keys, and a trigger for \texttt{updated\_at} protect data integrity. The CLI reuses the same services as the GUI, which reduced duplication and kept both interfaces aligned. The GUI was later refined with a shared application bar, status feedback, inline validation, live fare preview, search and status filters, and keyboard shortcuts.
+The system was built incrementally: schema and models first, then repositories, services, GUI/CLI, and tests. The main issues were driver double-booking, repeated validation logic, and role-based navigation. Double-booking is prevented by a repository query that checks whether the same driver already has a booking at the same date and time before assignment. Validation was moved into \texttt{ValidationService} so every entry point applies the same rules. Booking validation now also rejects past date/time values. Administrative status handling now enforces transition rules (for example, completed/cancelled are terminal) and blocks confirmation/completion until a driver is assigned. Role-based navigation is handled by dashboard classes and the CLI menu, and admin-only actions are protected by role checks. Parameterised SQL, foreign keys, and a trigger for \texttt{updated\_at} protect data integrity. The CLI reuses the same services as the GUI, which reduced duplication and kept both interfaces aligned. The GUI was later refined with a shared application bar, status feedback, inline validation, live fare preview, search and status filters, and keyboard shortcuts.
 
 \subsection{Object-Oriented Programming (OOP) Implementation}
-OOP is used through class-based services, repositories, and models. The four pillars appear directly in the code:
-\begin{itemize}[noitemsep]
-    \item \textbf{Encapsulation:} each class keeps its data and behaviour together. \texttt{BaseRepository} stores the connection in \texttt{\_db}, repositories own their SQL, and \texttt{AuthService} keeps password hashing in internal helper methods.
-    \item \textbf{Abstraction:} callers use simple operations such as \texttt{get\_by\_id()} or \texttt{create\_booking()} without knowing the SQL, validation, or fare steps behind them.
-    \item \textbf{Inheritance:} \texttt{UserRepository} and \texttt{BookingRepository} extend \texttt{BaseRepository}, reusing its constructor and lookup method.
-    \item \textbf{Polymorphism:} \texttt{BaseRepository.get\_by\_id()} calls \texttt{self.\_map\_row()}; the runtime object decides whether a \texttt{User} or a \texttt{Booking} is returned.
-\end{itemize}
-Key examples are \texttt{AuthService} for registration and login, \texttt{BookingService} for booking and assignment rules, and repository classes for persistence.
+OOP is used through class-based services, repositories, and models. In this project, OOP is not only a programming style; it is the mechanism that keeps business rules reusable between GUI and CLI, and keeps persistence logic isolated from presentation code. Table \ref{tab:oop-pillars} maps each pillar to concrete project code.
+
+\begin{table}[H]
+\centering
+\caption{OOP Pillars in the Implementation}
+\label{tab:oop-pillars}
+\begin{tabularx}{\textwidth}{l Y}
+\toprule
+\textbf{Pillar} & \textbf{Project Example} \\
+\midrule
+Encapsulation & \texttt{BaseRepository} keeps the database connection in \texttt{\_db}; \texttt{AuthService} keeps password hashing and verification in internal helper methods. \\
+Abstraction & Callers use \texttt{create\_booking()} and \texttt{get\_by\_id()} without handling SQL, validation, or fare-calculation internals. \\
+Inheritance & \texttt{UserRepository} and \texttt{BookingRepository} inherit from \texttt{BaseRepository} and reuse shared lookup behaviour. \\
+Polymorphism & \texttt{BaseRepository.get\_by\_id()} calls \texttt{self.\_map\_row()}; runtime dispatch returns \texttt{User} or \texttt{Booking} based on repository type. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The pillars also work together in one request flow. When a customer creates a booking, the UI calls \texttt{BookingService.create\_booking()} (abstraction). The service validates input and computes fare without exposing internals to the UI (encapsulation + abstraction). Data persistence is delegated to \texttt{BookingRepository}, which reuses shared repository behaviour through \texttt{BaseRepository} (inheritance). Shared methods such as \texttt{get\_by\_id()} dynamically produce the correct domain object via \texttt{\_map\_row()} in the concrete repository (polymorphism).
+
+This OOP structure improves maintainability in three practical ways: (1) changes to validation or status rules are implemented once in services and automatically apply to both interfaces, (2) SQL remains centralised in repositories for easier testing and safer edits, and (3) models provide stable data contracts between layers.
 
 % ======================================
 \section{Computational Thinking}
 % ======================================
-Computational thinking shaped the system design \citep{wing2006}. The problem was decomposed into authentication, booking, assignment, and trip-view functions, each handled by dedicated services or views. Common CRUD and role-based navigation patterns were reused across modules. SQL details are kept inside repositories so GUI and CLI layers can call services at a higher level. Fare calculation, input validation, and driver-overlap checks are implemented as explicit algorithms.
+Computational thinking shaped the system design \citep{wing2006} and was applied explicitly across implementation and testing.
+
+\textbf{Decomposition:} the end-to-end taxi workflow was split into focused modules: authentication (\texttt{AuthService}), booking lifecycle (\texttt{BookingService}), validation (\texttt{ValidationService}), fare estimation (\texttt{FareService}), and persistence (repositories). UI concerns were separated into dedicated views (login, booking form, admin, driver trips) and a parallel CLI interface.
+
+\textbf{Pattern recognition:} repeated patterns were identified and reused. Examples include shared CRUD-style repository access, role-based dashboard routing, common table/list rendering via reusable widgets, and one service layer used by both GUI and CLI.
+
+\textbf{Abstraction:} each layer exposes only the operations needed by the next layer. The UI asks services to perform domain operations (e.g., create booking, assign driver, update status) without handling SQL or hashing details. Repositories expose intent-level methods (e.g., list by user, overlap check) rather than raw query handling in calling code.
+
+\textbf{Algorithm design:} core rules are implemented as clear, testable algorithms:
+\begin{itemize}[noitemsep]
+    \item fare algorithm based on base fare, distance, and car-type multiplier;
+    \item booking-field validation algorithm for format, range, and future-time checks;
+    \item overlap-detection algorithm to prevent same-driver same-slot conflicts;
+    \item status-transition algorithm enforcing valid booking lifecycle progression.
+\end{itemize}
+
+Together, these computational-thinking decisions made the code easier to reason about, test incrementally, and explain during viva.
 
 % ======================================
 \section{UI Design}
@@ -395,7 +424,7 @@ Command used:
 uv run -m unittest discover -s tests -v
 \end{lstlisting}
 
-Current result: \textbf{15 tests passed}. The full output is included in Appendix D and stored in \path{report_evidence/testing/unit-test-output.txt}.
+Current result: \textbf{19 tests passed}. The full output is included in Appendix D and stored in \path{report_evidence/testing/unit-test-output.txt}.
 
 \begin{table}[H]
 \centering
@@ -406,11 +435,11 @@ Current result: \textbf{15 tests passed}. The full output is included in Appendi
 \textbf{Test Group} & \textbf{Tests} & \textbf{Result} \\
 \midrule
 Authentication & 4 & Pass \\
-Booking lifecycle & 4 & Pass \\
+Booking lifecycle & 7 & Pass \\
 Fare calculation & 3 & Pass \\
-Validation & 4 & Pass \\
+Validation & 5 & Pass \\
 \midrule
-Total & 15 & Pass \\
+Total & 19 & Pass \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -431,11 +460,14 @@ TC-01 & Registration with valid data; account created and login succeeded & Pass
 TC-04 & Booking creation; booking saved with pending status and calculated fare & Pass \\
 TC-08 & Driver overlap prevention; assignment blocked with overlap message & Pass \\
 TC-09 & Driver trip view; assigned trips displayed for the driver & Pass \\
+TC-10 & Driver assignment validation; completed bookings reject new driver assignment & Pass \\
+TC-11 & Status transition validation; completed booking cannot return to pending & Pass \\
+TC-12 & Booking datetime validation; past date/time input is rejected & Pass \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The automated suite covers authentication, booking lifecycle, fare calculation, validation, and overlap prevention. Manual checks covered the remaining user-facing workflows, and all checks passed. The main limitation is that overlap detection compares exact date and time slots rather than full time ranges. UI behaviour was also checked manually rather than through automated UI tests.
+The automated suite covers authentication, booking lifecycle, fare calculation, validation, overlap prevention, status-transition control, and driver-assignment status validation. Manual checks covered the remaining user-facing workflows, and all checks passed. The main limitation is that overlap detection compares exact date and time slots rather than full time ranges. UI behaviour was also checked manually rather than through automated UI tests.
 
 % ======================================
 \section{Analysis}
@@ -472,13 +504,13 @@ report_evidence/
 
 \subsection*{Appendix B: Key Implementation Excerpt (Booking Service)}
 \addcontentsline{toc}{subsection}{Appendix B: Key Implementation Excerpt (Booking Service)}
-\lstinputlisting[language=Python, firstline=1, lastline=190]{../app/services/booking_service.py}
+\lstinputlisting[language=Python, firstline=1, lastline=230]{../app/services/booking_service.py}
 
 \subsection*{Appendix C: SQL Schema Excerpt}
 \addcontentsline{toc}{subsection}{Appendix C: SQL Schema Excerpt}
 \lstinputlisting[language=SQL]{../app/db/schema.sql}
 
-\subsection*{Appendix D: Unit Test Output (15/15 Passed)}
+\subsection*{Appendix D: Unit Test Output (19/19 Passed)}
 \addcontentsline{toc}{subsection}{Appendix D: Unit Test Output}
 \lstinputlisting[basicstyle=\ttfamily\small]{../report_evidence/testing/unit-test-output.txt}
 

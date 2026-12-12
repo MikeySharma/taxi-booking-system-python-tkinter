@@ -1,0 +1,53 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+  entity/.style={draw=black!70, rounded corners=2pt, fill=white, align=left, inner sep=6pt, text width=#1},
+  entity/.default=7.2cm,
+  rel/.style={-{Latex[length=2mm]}, draw=black!70, thick},
+  note/.style={font=\scriptsize, text=black!60}
+]
+
+\node[entity] (users) {
+\textbf{users}\\
+\texttt{PK id : INTEGER}\\
+\texttt{full\_name : VARCHAR(100)}\\
+\texttt{address : VARCHAR(255)}\\
+\texttt{phone : VARCHAR(15)}\\
+\texttt{email : VARCHAR(255) UNIQUE}\\
+\texttt{password\_hash : VARCHAR(255)}\\
+\texttt{role : VARCHAR(20)}\\
+\texttt{created\_at : DATETIME}
+};
+
+\node[entity, text width=8.0cm, right=3.1cm of users] (bookings) {
+\textbf{bookings}\\
+\texttt{PK id : INTEGER}\\
+\texttt{FK user\_id : INTEGER -> users.id}\\
+\texttt{FK assigned\_driver\_id : INTEGER -> users.id}\\
+\texttt{pickup\_location : VARCHAR(120)}\\
+\texttt{dropoff\_location : VARCHAR(120)}\\
+\texttt{scheduled\_date : DATE}\\
+\texttt{scheduled\_time : TIME}\\
+\texttt{distance\_km : REAL}\\
+\texttt{car\_type : VARCHAR(20)}\\
+\texttt{fare\_amount : NUMERIC(10,2)}\\
+\texttt{booking\_status : VARCHAR(20)}\\
+\texttt{created\_at : DATETIME}\\
+\texttt{updated\_at : DATETIME}
+};
+
+\draw[rel] ([yshift=20pt]bookings.west) -- ([yshift=20pt]users.east);
+\node[note, above=2pt] at ($(users.east)!0.52!(bookings.west)+(0,20pt)$) {customer relation (1 user : many bookings)};
+
+\draw[rel] ([yshift=-22pt]bookings.west) -- ([yshift=-22pt]users.east);
+\node[note, below=2pt] at ($(users.east)!0.52!(bookings.west)+(0,-22pt)$) {driver assignment relation (optional)};
+
+\node[note, below=10pt of users] {ON DELETE CASCADE for \texttt{user\_id}};
+\node[note, below=10pt of bookings] {ON DELETE SET NULL for \texttt{assigned\_driver\_id}};
+
+\end{tikzpicture}
+\end{document}
+
