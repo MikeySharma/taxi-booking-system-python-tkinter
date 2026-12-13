@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.8.27)  13 DEC 2026 01:49
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.8.27)  13 DEC 2026 23:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -643,13 +643,13 @@ Overfull \hbox (19.22176pt too wide) in paragraph at lines 329--329
  []
 
 [10 <./assets/db/skeleton_tables_view.png>] [11]
-<assets/code/oop_encapsulation.png, id=379, 1199.48125pt x 603.25375pt>
+<assets/code/oop_encapsulation.png, id=384, 1199.48125pt x 603.25375pt>
 File: assets/code/oop_encapsulation.png Graphic file (type png)
 <use assets/code/oop_encapsulation.png>
 Package pdftex.def Info: assets/code/oop_encapsulation.png  used on input line 
 356.
 (pdftex.def)             Requested size: 385.02547pt x 193.63425pt.
-<assets/code/oop_abstraction.png, id=380, 1017.8025pt x 359.3425pt>
+<assets/code/oop_abstraction.png, id=385, 1017.8025pt x 359.3425pt>
 File: assets/code/oop_abstraction.png Graphic file (type png)
 <use assets/code/oop_abstraction.png>
 Package pdftex.def Info: assets/code/oop_abstraction.png  used on input line 36
@@ -657,13 +657,13 @@ Package pdftex.def Info: assets/code/oop_abstraction.png  used on input line 36
 (pdftex.def)             Requested size: 317.07614pt x 111.94333pt.
  [12 <./assets/code/oop_encapsulation.png (PNG copy)> <./assets/code/oop_abstra
 ction.png (PNG copy)>]
-<assets/code/oop_inheritance.png, id=386, 1151.30125pt x 196.735pt>
+<assets/code/oop_inheritance.png, id=391, 1151.30125pt x 196.735pt>
 File: assets/code/oop_inheritance.png Graphic file (type png)
 <use assets/code/oop_inheritance.png>
 Package pdftex.def Info: assets/code/oop_inheritance.png  used on input line 36
 4.
 (pdftex.def)             Requested size: 385.02547pt x 65.79329pt.
-<assets/code/oop_polymorphism.png, id=387, 921.4425pt x 196.735pt>
+<assets/code/oop_polymorphism.png, id=392, 921.4425pt x 196.735pt>
 File: assets/code/oop_polymorphism.png Graphic file (type png)
 <use assets/code/oop_polymorphism.png>
 Package pdftex.def Info: assets/code/oop_polymorphism.png  used on input line 3
@@ -671,42 +671,42 @@ Package pdftex.def Info: assets/code/oop_polymorphism.png  used on input line 3
 (pdftex.def)             Requested size: 385.02547pt x 82.20485pt.
  [13 <./assets/code/oop_inheritance.png (PNG copy)> <./assets/code/oop_polymorp
 hism.png (PNG copy)>]
-<assets/ui/login_screen.png, id=395, 1104.125pt x 702.625pt>
+<assets/ui/login_screen.png, id=400, 1104.125pt x 702.625pt>
 File: assets/ui/login_screen.png Graphic file (type png)
 <use assets/ui/login_screen.png>
 Package pdftex.def Info: assets/ui/login_screen.png  used on input line 396.
 (pdftex.def)             Requested size: 407.66833pt x 259.43112pt.
-<assets/ui/register_screen.png, id=396, 1104.125pt x 702.625pt>
+<assets/ui/register_screen.png, id=401, 1104.125pt x 702.625pt>
 File: assets/ui/register_screen.png Graphic file (type png)
 <use assets/ui/register_screen.png>
 Package pdftex.def Info: assets/ui/register_screen.png  used on input line 397.
 
 (pdftex.def)             Requested size: 407.66833pt x 259.43112pt.
-<assets/ui/dashboard_customer.png, id=397, 1104.125pt x 702.625pt>
+<assets/ui/dashboard_customer.png, id=402, 1104.125pt x 702.625pt>
 File: assets/ui/dashboard_customer.png Graphic file (type png)
 <use assets/ui/dashboard_customer.png>
 Package pdftex.def Info: assets/ui/dashboard_customer.png  used on input line 3
 98.
 (pdftex.def)             Requested size: 407.66833pt x 259.43112pt.
  [14 <./assets/ui/login_screen.png>]
-<assets/ui/customer_booking_form.png, id=403, 1104.125pt x 702.625pt>
+<assets/ui/customer_booking_form.png, id=408, 1104.125pt x 702.625pt>
 File: assets/ui/customer_booking_form.png Graphic file (type png)
 <use assets/ui/customer_booking_form.png>
 Package pdftex.def Info: assets/ui/customer_booking_form.png  used on input lin
 e 399.
 (pdftex.def)             Requested size: 407.66833pt x 259.43112pt.
-<assets/ui/booking_list.png, id=404, 1104.125pt x 702.625pt>
+<assets/ui/booking_list.png, id=409, 1104.125pt x 702.625pt>
 File: assets/ui/booking_list.png Graphic file (type png)
 <use assets/ui/booking_list.png>
 Package pdftex.def Info: assets/ui/booking_list.png  used on input line 400.
 (pdftex.def)             Requested size: 407.66833pt x 259.43112pt.
  [15 <./assets/ui/register_screen.png> <./assets/ui/dashboard_customer.png>]
-<assets/ui/admin_panel.png, id=411, 1104.125pt x 702.625pt>
+<assets/ui/admin_panel.png, id=416, 1104.125pt x 702.625pt>
 File: assets/ui/admin_panel.png Graphic file (type png)
 <use assets/ui/admin_panel.png>
 Package pdftex.def Info: assets/ui/admin_panel.png  used on input line 401.
 (pdftex.def)             Requested size: 407.66833pt x 259.43112pt.
-<assets/ui/driver_trips.png, id=412, 1104.125pt x 702.625pt>
+<assets/ui/driver_trips.png, id=417, 1104.125pt x 702.625pt>
 File: assets/ui/driver_trips.png Graphic file (type png)
 <use assets/ui/driver_trips.png>
 Package pdftex.def Info: assets/ui/driver_trips.png  used on input line 402.
@@ -720,20 +720,20 @@ File: lstlang1.sty 2025/11/14 1.11b listings language file
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 ) [18]
 (./main.bbl [19])
-<assets/code/booking_create.png, id=452, 1053.9375pt x 1009.7725pt>
+<assets/code/booking_create.png, id=457, 1053.9375pt x 1009.7725pt>
 File: assets/code/booking_create.png Graphic file (type png)
 <use assets/code/booking_create.png>
 Package pdftex.def Info: assets/code/booking_create.png  used on input line 500
 .
 (pdftex.def)             Requested size: 430.31812pt x 412.28372pt.
-<assets/code/booking_assign.png, id=453, 1139.25626pt x 928.46875pt>
+<assets/code/booking_assign.png, id=458, 1139.25626pt x 928.46875pt>
 File: assets/code/booking_assign.png Graphic file (type png)
 <use assets/code/booking_assign.png>
 Package pdftex.def Info: assets/code/booking_assign.png  used on input line 501
 .
 (pdftex.def)             Requested size: 430.31812pt x 350.6967pt.
  [20]
-<assets/code/booking_status.png, id=472, 1319.93124pt x 928.46875pt>
+<assets/code/booking_status.png, id=477, 1319.93124pt x 928.46875pt>
 File: assets/code/booking_status.png Graphic file (type png)
 <use assets/code/booking_status.png>
 Package pdftex.def Info: assets/code/booking_status.png  used on input line 502
@@ -742,12 +742,12 @@ Package pdftex.def Info: assets/code/booking_status.png  used on input line 502
  [21 <./assets/code/booking_create.png (PNG copy)>]
 [22 <./assets/code/booking_assign.png (PNG copy)>] [23 <./assets/code/booking_s
 tatus.png (PNG copy)>]
-<assets/code/schema.png, id=485, 936.49875pt x 989.6975pt>
+<assets/code/schema.png, id=490, 936.49875pt x 989.6975pt>
 File: assets/code/schema.png Graphic file (type png)
 <use assets/code/schema.png>
 Package pdftex.def Info: assets/code/schema.png  used on input line 509.
 (pdftex.def)             Requested size: 430.31812pt x 454.76802pt.
-<assets/code/unit_test_output.png, id=486, 1927.2pt x 706.64pt>
+<assets/code/unit_test_output.png, id=491, 1927.2pt x 706.64pt>
 File: assets/code/unit_test_output.png Graphic file (type png)
 <use assets/code/unit_test_output.png>
 Package pdftex.def Info: assets/code/unit_test_output.png  used on input line 5
@@ -765,11 +765,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 052CCFDC591108A293EFF03314452174;5550.
  ) 
 Here is how much of TeX's memory you used:
- 14943 strings out of 469514
- 231500 string characters out of 5470072
- 872895 words of memory out of 5000000
+ 14940 strings out of 469514
+ 231476 string characters out of 5470072
+ 872908 words of memory out of 5000000
  43072 multiletter control sequences out of 15000+600000
- 661265 words of font info for 210 fonts, out of 8000000 for 9000
+ 661146 words of font info for 208 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  75i,10n,79p,1217b,1289s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
@@ -778,10 +778,10 @@ e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texl
 ive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/
 fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw
 /times/utmri8a.pfb>
-Output written on main.pdf (32 pages, 2631228 bytes).
+Output written on main.pdf (32 pages, 2631470 bytes).
 PDF statistics:
- 555 PDF objects out of 1000 (max. 8388607)
- 467 compressed objects within 5 object streams
+ 560 PDF objects out of 1000 (max. 8388607)
+ 472 compressed objects within 5 object streams
  133 named destinations out of 1000 (max. 500000)
  60313 words of extra memory for PDF output out of 61914 (max. 10000000)
 
