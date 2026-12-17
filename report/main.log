@@ -1,9 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.8.27)  13 DEC 2026 23:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.8.27)  18 DEC 2026 00:26
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
-**main.tex
-(./main.tex
+**/home/mikey-sharma/projects/pcps/taxi-booking-system/report/main.tex
+(/home/mikey-sharma/projects/pcps/taxi-booking-system/report/main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
 (/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
@@ -22,8 +23,7 @@ File: size12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 \abovecaptionskip=\skip49
 \belowcaptionskip=\skip50
 \bibindent=\dimen148
-)
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/mathptmx.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/psnfss/mathptmx.sty
 Package: mathptmx 2020/03/25 PSNFSS-v9.3 Times w/ Math, improved (SPQR, WaS) 
 LaTeX Font Info:    Redeclaring symbol font `operators' on input line 28.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
@@ -58,18 +58,14 @@ LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 (Font)                  OT1/cmr/bx/it --> OT1/ptm/m/it on input line 35.
 LaTeX Info: Redefining \hbar on input line 50.
-)
-(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
-
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
-)
-(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
-
-(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+ (/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 ))
 \Gm@cnth=\count283
@@ -84,111 +80,84 @@ Package: iftex 2024/12/12 v1.0g TeX engine tests
 \Gm@layouthoffset=\dimen155
 \Gm@layoutvoffset=\dimen156
 \Gm@dimlist=\toks18
-)
-(/usr/share/texlive/texmf-dist/tex/latex/setspace/setspace.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/setspace/setspace.sty
 Package: setspace 2022/12/04 v6.7b set line spacing
-)
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
-
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
-
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-)
-(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
-
-(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen157
 \Gin@req@width=\dimen158
-)
-(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count286
 \float@exts=\toks19
 \float@box=\box53
 \@float@everytoks=\toks20
 \@floatcapt=\box54
-)
-(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
 \bibhang=\skip51
 \bibsep=\skip52
 LaTeX Info: Redefining \cite on input line 694.
 \c@NAT@ctr=\count287
-)
-(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
-
-(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
-
-(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+ (/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
-Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
-)
-
-(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+ (/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-))
-(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
-
-(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
-)
-(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
-
-(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
 \c@section@level=\count288
-)
-(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count289
-)
-(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty
-Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
-)
+) (/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 )
 \@linkdim=\dimen159
 \Hy@linkcounter=\count290
 \Hy@pagecounter=\count291
-
-(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+ (/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
-)
-(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count292
-
-(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+ (/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
@@ -203,20 +172,16 @@ Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
 \c@Hy@tempcnt=\count293
-
-(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4801.
 \XeTeXLinkMargin=\dimen160
-
-(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+ (/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
-
-(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
-Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
-)
+ (/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
 \Fld@menulength=\count294
 \Field@Width=\dimen161
@@ -233,24 +198,19 @@ Package hyperref Info: PDF/A mode OFF on input line 6108.
 \c@Hfootnote=\count297
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
-
-(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+ (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
 File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
 \Fld@listcount=\count298
 \c@bookmark@seq@number=\count299
-
-(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
-
-(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+ (/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
-Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
-84.
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
 )
 \Hy@SectionHShift=\skip53
-)
-(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen163
 \lightrulewidth=\dimen164
@@ -269,11 +229,9 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count302
 \@lastruleclass=\count303
 \@thisrulewidth=\dimen175
-)
-(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
-
-(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
 Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \col@sep=\dimen176
 \ar@mcellbox=\box55
@@ -290,8 +248,7 @@ Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \TX@delta=\dimen182
 \TX@cols=\count304
 \TX@ftn=\toks22
-)
-(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty
 Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
 \LTleft=\skip56
 \LTright=\skip57
@@ -309,8 +266,7 @@ Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
 \c@LT@tables=\count308
 \c@LT@chunks=\count309
 \LT@p@ftn=\toks23
-)
-(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
 \lst@mode=\count310
 \lst@gtempboxa=\box62
 \lst@token=\toks24
@@ -323,17 +279,14 @@ Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
 \lst@newlines=\count314
 \lst@lineno=\count315
 \lst@maxwidth=\dimen187
-
-(/usr/share/texlive/texmf-dist/tex/latex/listings/lstpatch.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/listings/lstpatch.sty
 File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
-)
-(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
 \c@lstnumber=\count316
 \lst@skipnumbers=\count317
 \lst@framebox=\box63
-)
-(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg
+) (/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg
 File: listings.cfg 2025/11/14 1.11b listings configuration
 ))
 Package: listings 2025/11/14 1.11b (Carsten Heinz)
@@ -352,16 +305,13 @@ Package: enumitem 2025/02/06 v3.11 Customized lists
 \enit@inbox=\box64
 \enit@count@id=\count318
 \enitdp@description=\count319
-)
-(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
-
-(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
-
-(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+ (/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
@@ -371,8 +321,7 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-)
-(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
 Package: microtype 2025/07/09 v3.2b Micro-typographical refinements (RS)
 \MT@toks=\toks26
 \MT@tempbox=\box65
@@ -386,32 +335,25 @@ LaTeX Info: Redefining \textls on input line 1449.
 LaTeX Info: Redefining \microtypecontext on input line 2053.
 LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
 \MT@listname@count=\count321
-
-(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def
+ (/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def
 File: microtype-pdftex.def 2025/07/09 v3.2b Definitions specific to pdftex (RS)
-
 LaTeX Info: Redefining \lsstyle on input line 944.
 LaTeX Info: Redefining \lslig on input line 944.
 \MT@outer@space=\skip61
 )
 Package microtype Info: Loading configuration file microtype.cfg.
-
-(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg
+ (/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg
 File: microtype.cfg 2025/07/09 v3.2b microtype main configuration file (RS)
 )
 LaTeX Info: Redefining \microtypesetup on input line 3065.
 )
-LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 7
-3.
-
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 73.
+ (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
-)
-(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+) (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count322
-)
-(./main.aux)
+) (./main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 73.
@@ -483,16 +425,12 @@ LaTeX Font Info:    ... okay on input line 73.
 \everyMPtoPDFconversion=\toks29
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
-85.
-
-(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
-File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
-e
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
 Package hyperref Info: Link coloring ON on input line 73.
-
-(./main.out) (./main.out)
+ (./main.out) (./main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
@@ -514,8 +452,7 @@ Package microtype Info: Patching command `\showhyphens'.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
-
-(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-ptm.cfg
+ (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-ptm.cfg
 File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
 )
 <assets/UoB_Logo.png, id=148, 220.825pt x 102.3825pt>
@@ -525,44 +462,40 @@ Package pdftex.def Info: assets/UoB_Logo.png  used on input line 81.
 (pdftex.def)             Requested size: 181.18439pt x 84.0073pt.
  [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-di
-st/fonts/enc/dvips/base/8r.enc} <./assets/UoB_Logo.png>]
-LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line
- 116.
-
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ztmcm.fd
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc} <./assets/UoB_Logo.png>]
+<assets/signature.png, id=158, 660.4675pt x 261.97874pt>
+File: assets/signature.png Graphic file (type png)
+<use assets/signature.png>
+Package pdftex.def Info: assets/signature.png  used on input line 116.
+(pdftex.def)             Requested size: 143.45903pt x 56.9055pt.
+ [1 <./assets/signature.png>] [2] (./main.toc
+LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line 7.
+ (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ztmcm.fd
 File: ot1ztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OT1/ztmcm.
 )
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `ztmcm' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Trying to load font information for OML+ztmcm on input line
- 116.
-
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/omlztmcm.fd
+LaTeX Font Info:    Trying to load font information for OML+ztmcm on input line 7.
+ (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omlztmcm.fd
 File: omlztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OML/ztmcm.
 )
-LaTeX Font Info:    Trying to load font information for OMS+ztmcm on input line
- 116.
-
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/omsztmcm.fd
+LaTeX Font Info:    Trying to load font information for OMS+ztmcm on input line 7.
+ (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omsztmcm.fd
 File: omsztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMS/ztmcm.
 )
-LaTeX Font Info:    Trying to load font information for OMX+ztmcm on input line
- 116.
-
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/omxztmcm.fd
+LaTeX Font Info:    Trying to load font information for OMX+ztmcm on input line 7.
+ (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omxztmcm.fd
 File: omxztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMX/ztmcm.
 )
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 116.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 7.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 116.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 7.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 116.
- [1] [2]
-(./main.toc [3])
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 7.
+ [3])
 \tf@toc=\write4
 \openout4 = `main.toc'.
 
@@ -575,213 +508,166 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
 \openout6 = `main.lot'.
 
  [6]
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-48.
-
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 149.
+ (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [1]
-<assets/uml/use_case_diagram.png, id=298, 995.72pt x 767.86874pt>
+<assets/uml/use_case_diagram.png, id=299, 995.72pt x 767.86874pt>
 File: assets/uml/use_case_diagram.png Graphic file (type png)
 <use assets/uml/use_case_diagram.png>
-Package pdftex.def Info: assets/uml/use_case_diagram.png  used on input line 21
-5.
+Package pdftex.def Info: assets/uml/use_case_diagram.png  used on input line 216.
 (pdftex.def)             Requested size: 407.66833pt x 314.38298pt.
  [2]
-<assets/uml/activity_diagram.jpeg, id=316, 1889.0575pt x 1145.27875pt>
+<assets/uml/activity_diagram.jpeg, id=317, 1889.0575pt x 1145.27875pt>
 File: assets/uml/activity_diagram.jpeg Graphic file (type jpg)
 <use assets/uml/activity_diagram.jpeg>
-Package pdftex.def Info: assets/uml/activity_diagram.jpeg  used on input line 2
-19.
+Package pdftex.def Info: assets/uml/activity_diagram.jpeg  used on input line 220.
 (pdftex.def)             Requested size: 407.66833pt x 247.15633pt.
  [3 <./assets/uml/use_case_diagram.png (PNG copy)>]
-<assets/uml/class_diagram.png, id=323, 906.38625pt x 1456.44125pt>
+<assets/uml/class_diagram.png, id=324, 906.38625pt x 1456.44125pt>
 File: assets/uml/class_diagram.png Graphic file (type png)
 <use assets/uml/class_diagram.png>
-Package pdftex.def Info: assets/uml/class_diagram.png  used on input line 223.
+Package pdftex.def Info: assets/uml/class_diagram.png  used on input line 224.
 (pdftex.def)             Requested size: 353.31439pt x 567.7209pt.
  [4 <./assets/uml/activity_diagram.jpeg>] [5 <./assets/uml/class_diagram.png>]
-<assets/uml/erd.png, id=337, 924.45375pt x 482.80376pt>
+<assets/uml/erd.png, id=338, 924.45375pt x 482.80376pt>
 File: assets/uml/erd.png Graphic file (type png)
 <use assets/uml/erd.png>
-Package pdftex.def Info: assets/uml/erd.png  used on input line 227.
+Package pdftex.def Info: assets/uml/erd.png  used on input line 228.
 (pdftex.def)             Requested size: 439.37941pt x 229.46677pt.
  [6 <./assets/uml/erd.png>]
-<assets/db/users_table_view.png, id=345, 1365.1pt x 863.225pt>
+<assets/db/users_table_view.png, id=346, 1365.1pt x 863.225pt>
 File: assets/db/users_table_view.png Graphic file (type png)
 <use assets/db/users_table_view.png>
-Package pdftex.def Info: assets/db/users_table_view.png  used on input line 257
-.
+Package pdftex.def Info: assets/db/users_table_view.png  used on input line 258.
 (pdftex.def)             Requested size: 439.37941pt x 277.83142pt.
  [7 <./assets/db/users_table_view.png>]
-<assets/db/bookings_table_view.png, id=352, 1365.1pt x 863.225pt>
+<assets/db/bookings_table_view.png, id=353, 1365.1pt x 863.225pt>
 File: assets/db/bookings_table_view.png Graphic file (type png)
 <use assets/db/bookings_table_view.png>
-Package pdftex.def Info: assets/db/bookings_table_view.png  used on input line 
-286.
+Package pdftex.def Info: assets/db/bookings_table_view.png  used on input line 287.
 (pdftex.def)             Requested size: 439.37941pt x 277.83142pt.
  [8]
-<assets/db/skeleton_tables_view.png, id=359, 1365.1pt x 863.225pt>
+<assets/db/skeleton_tables_view.png, id=360, 1365.1pt x 863.225pt>
 File: assets/db/skeleton_tables_view.png Graphic file (type png)
 <use assets/db/skeleton_tables_view.png>
-Package pdftex.def Info: assets/db/skeleton_tables_view.png  used on input line
- 305.
+Package pdftex.def Info: assets/db/skeleton_tables_view.png  used on input line 307.
 (pdftex.def)             Requested size: 439.37941pt x 277.83142pt.
- [9 <./assets/db/bookings_table_view.png>]
-Overfull \hbox (12.05106pt too wide) in paragraph at lines 323--323
-[]|\OT1/ptm/m/n/12 (-20) VARCHAR(20)|  
- []
-
-
-Overfull \hbox (12.05106pt too wide) in paragraph at lines 328--328
-[]|\OT1/ptm/m/n/12 (-20) VARCHAR(20)|  
- []
-
-
-Overfull \hbox (19.22176pt too wide) in paragraph at lines 329--329
-[]|\OT1/ptm/m/n/12 (-20) NUMERIC(10,2)|  
- []
-
-[10 <./assets/db/skeleton_tables_view.png>] [11]
-<assets/code/oop_encapsulation.png, id=384, 1199.48125pt x 603.25375pt>
+ [9 <./assets/db/bookings_table_view.png>] [10 <./assets/db/skeleton_tables_view.png>] [11]
+<assets/code/oop_encapsulation.png, id=383, 1199.48125pt x 603.25375pt>
 File: assets/code/oop_encapsulation.png Graphic file (type png)
 <use assets/code/oop_encapsulation.png>
-Package pdftex.def Info: assets/code/oop_encapsulation.png  used on input line 
-356.
+Package pdftex.def Info: assets/code/oop_encapsulation.png  used on input line 363.
 (pdftex.def)             Requested size: 385.02547pt x 193.63425pt.
-<assets/code/oop_abstraction.png, id=385, 1017.8025pt x 359.3425pt>
+ [12]
+<assets/code/oop_abstraction.png, id=390, 1017.8025pt x 359.3425pt>
 File: assets/code/oop_abstraction.png Graphic file (type png)
 <use assets/code/oop_abstraction.png>
-Package pdftex.def Info: assets/code/oop_abstraction.png  used on input line 36
-0.
+Package pdftex.def Info: assets/code/oop_abstraction.png  used on input line 367.
 (pdftex.def)             Requested size: 317.07614pt x 111.94333pt.
- [12 <./assets/code/oop_encapsulation.png (PNG copy)> <./assets/code/oop_abstra
-ction.png (PNG copy)>]
 <assets/code/oop_inheritance.png, id=391, 1151.30125pt x 196.735pt>
 File: assets/code/oop_inheritance.png Graphic file (type png)
 <use assets/code/oop_inheritance.png>
-Package pdftex.def Info: assets/code/oop_inheritance.png  used on input line 36
-4.
+Package pdftex.def Info: assets/code/oop_inheritance.png  used on input line 371.
 (pdftex.def)             Requested size: 385.02547pt x 65.79329pt.
 <assets/code/oop_polymorphism.png, id=392, 921.4425pt x 196.735pt>
 File: assets/code/oop_polymorphism.png Graphic file (type png)
 <use assets/code/oop_polymorphism.png>
-Package pdftex.def Info: assets/code/oop_polymorphism.png  used on input line 3
-68.
+Package pdftex.def Info: assets/code/oop_polymorphism.png  used on input line 375.
 (pdftex.def)             Requested size: 385.02547pt x 82.20485pt.
- [13 <./assets/code/oop_inheritance.png (PNG copy)> <./assets/code/oop_polymorp
-hism.png (PNG copy)>]
-<assets/ui/login_screen.png, id=400, 1104.125pt x 702.625pt>
+ [13 <./assets/code/oop_encapsulation.png (PNG copy)> <./assets/code/oop_abstraction.png (PNG copy)> <./assets/code/oop_inheritance.png (PNG copy)>] [14 <./assets/code/oop_polymorphism.png (PNG copy)>]
+<assets/ui/login_screen.png, id=404, 1104.125pt x 702.625pt>
 File: assets/ui/login_screen.png Graphic file (type png)
 <use assets/ui/login_screen.png>
-Package pdftex.def Info: assets/ui/login_screen.png  used on input line 396.
+Package pdftex.def Info: assets/ui/login_screen.png  used on input line 403.
 (pdftex.def)             Requested size: 407.66833pt x 259.43112pt.
-<assets/ui/register_screen.png, id=401, 1104.125pt x 702.625pt>
+<assets/ui/register_screen.png, id=405, 1104.125pt x 702.625pt>
 File: assets/ui/register_screen.png Graphic file (type png)
 <use assets/ui/register_screen.png>
-Package pdftex.def Info: assets/ui/register_screen.png  used on input line 397.
-
+Package pdftex.def Info: assets/ui/register_screen.png  used on input line 404.
 (pdftex.def)             Requested size: 407.66833pt x 259.43112pt.
-<assets/ui/dashboard_customer.png, id=402, 1104.125pt x 702.625pt>
+<assets/ui/dashboard_customer.png, id=406, 1104.125pt x 702.625pt>
 File: assets/ui/dashboard_customer.png Graphic file (type png)
 <use assets/ui/dashboard_customer.png>
-Package pdftex.def Info: assets/ui/dashboard_customer.png  used on input line 3
-98.
+Package pdftex.def Info: assets/ui/dashboard_customer.png  used on input line 405.
 (pdftex.def)             Requested size: 407.66833pt x 259.43112pt.
- [14 <./assets/ui/login_screen.png>]
-<assets/ui/customer_booking_form.png, id=408, 1104.125pt x 702.625pt>
+<assets/ui/customer_booking_form.png, id=407, 1104.125pt x 702.625pt>
 File: assets/ui/customer_booking_form.png Graphic file (type png)
 <use assets/ui/customer_booking_form.png>
-Package pdftex.def Info: assets/ui/customer_booking_form.png  used on input lin
-e 399.
+Package pdftex.def Info: assets/ui/customer_booking_form.png  used on input line 406.
 (pdftex.def)             Requested size: 407.66833pt x 259.43112pt.
-<assets/ui/booking_list.png, id=409, 1104.125pt x 702.625pt>
+ [15 <./assets/ui/login_screen.png> <./assets/ui/register_screen.png>]
+<assets/ui/booking_list.png, id=414, 1104.125pt x 702.625pt>
 File: assets/ui/booking_list.png Graphic file (type png)
 <use assets/ui/booking_list.png>
-Package pdftex.def Info: assets/ui/booking_list.png  used on input line 400.
+Package pdftex.def Info: assets/ui/booking_list.png  used on input line 407.
 (pdftex.def)             Requested size: 407.66833pt x 259.43112pt.
- [15 <./assets/ui/register_screen.png> <./assets/ui/dashboard_customer.png>]
-<assets/ui/admin_panel.png, id=416, 1104.125pt x 702.625pt>
+<assets/ui/admin_panel.png, id=415, 1104.125pt x 702.625pt>
 File: assets/ui/admin_panel.png Graphic file (type png)
 <use assets/ui/admin_panel.png>
-Package pdftex.def Info: assets/ui/admin_panel.png  used on input line 401.
+Package pdftex.def Info: assets/ui/admin_panel.png  used on input line 408.
 (pdftex.def)             Requested size: 407.66833pt x 259.43112pt.
-<assets/ui/driver_trips.png, id=417, 1104.125pt x 702.625pt>
+ [16 <./assets/ui/dashboard_customer.png> <./assets/ui/customer_booking_form.png>]
+<assets/ui/driver_trips.png, id=422, 1104.125pt x 702.625pt>
 File: assets/ui/driver_trips.png Graphic file (type png)
 <use assets/ui/driver_trips.png>
-Package pdftex.def Info: assets/ui/driver_trips.png  used on input line 402.
+Package pdftex.def Info: assets/ui/driver_trips.png  used on input line 409.
 (pdftex.def)             Requested size: 407.66833pt x 259.43112pt.
- [16 <./assets/ui/customer_booking_form.png> <./assets/ui/booking_list.png>] [1
-7 <./assets/ui/admin_panel.png> <./assets/ui/driver_trips.png>]
-(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+ [17 <./assets/ui/booking_list.png> <./assets/ui/admin_panel.png>] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
-)
-(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
-) [18]
-(./main.bbl [19])
-<assets/code/booking_create.png, id=457, 1053.9375pt x 1009.7725pt>
+) [18 <./assets/ui/driver_trips.png>] [19] (./main.bbl) [20]
+<assets/code/booking_create.png, id=462, 1053.9375pt x 1009.7725pt>
 File: assets/code/booking_create.png Graphic file (type png)
 <use assets/code/booking_create.png>
-Package pdftex.def Info: assets/code/booking_create.png  used on input line 500
-.
+Package pdftex.def Info: assets/code/booking_create.png  used on input line 507.
 (pdftex.def)             Requested size: 430.31812pt x 412.28372pt.
-<assets/code/booking_assign.png, id=458, 1139.25626pt x 928.46875pt>
+<assets/code/booking_assign.png, id=463, 1139.25626pt x 928.46875pt>
 File: assets/code/booking_assign.png Graphic file (type png)
 <use assets/code/booking_assign.png>
-Package pdftex.def Info: assets/code/booking_assign.png  used on input line 501
-.
+Package pdftex.def Info: assets/code/booking_assign.png  used on input line 508.
 (pdftex.def)             Requested size: 430.31812pt x 350.6967pt.
- [20]
-<assets/code/booking_status.png, id=477, 1319.93124pt x 928.46875pt>
+ [21]
+<assets/code/booking_status.png, id=478, 1319.93124pt x 928.46875pt>
 File: assets/code/booking_status.png Graphic file (type png)
 <use assets/code/booking_status.png>
-Package pdftex.def Info: assets/code/booking_status.png  used on input line 502
-.
+Package pdftex.def Info: assets/code/booking_status.png  used on input line 509.
 (pdftex.def)             Requested size: 430.31812pt x 302.69798pt.
- [21 <./assets/code/booking_create.png (PNG copy)>]
-[22 <./assets/code/booking_assign.png (PNG copy)>] [23 <./assets/code/booking_s
-tatus.png (PNG copy)>]
-<assets/code/schema.png, id=490, 936.49875pt x 989.6975pt>
+ [22 <./assets/code/booking_create.png (PNG copy)>] [23 <./assets/code/booking_assign.png (PNG copy)>] [24 <./assets/code/booking_status.png (PNG copy)>]
+<assets/code/schema.png, id=492, 936.49875pt x 989.6975pt>
 File: assets/code/schema.png Graphic file (type png)
 <use assets/code/schema.png>
-Package pdftex.def Info: assets/code/schema.png  used on input line 509.
+Package pdftex.def Info: assets/code/schema.png  used on input line 516.
 (pdftex.def)             Requested size: 430.31812pt x 454.76802pt.
-<assets/code/unit_test_output.png, id=491, 1927.2pt x 706.64pt>
+<assets/code/unit_test_output.png, id=493, 1927.2pt x 706.64pt>
 File: assets/code/unit_test_output.png Graphic file (type png)
 <use assets/code/unit_test_output.png>
-Package pdftex.def Info: assets/code/unit_test_output.png  used on input line 5
-15.
+Package pdftex.def Info: assets/code/unit_test_output.png  used on input line 522.
 (pdftex.def)             Requested size: 430.31812pt x 157.7795pt.
- [24
+ [25
 
- <./assets/code/schema.png (PNG copy)>] [25 <./assets/code/unit_test_output.png
- (PNG copy)>] (./main.aux)
+ <./assets/code/schema.png (PNG copy)>] [26 <./assets/code/unit_test_output.png (PNG copy)>] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 052CCFDC591108A293EFF03314452174;5550.
+(rerunfilecheck)             Checksum: 5AFC271C8304DF4404504336EF7571C0;5550.
  ) 
 Here is how much of TeX's memory you used:
- 14940 strings out of 469514
- 231476 string characters out of 5470072
- 872908 words of memory out of 5000000
- 43072 multiletter control sequences out of 15000+600000
- 661146 words of font info for 208 fonts, out of 8000000 for 9000
+ 14958 strings out of 469514
+ 231927 string characters out of 5470072
+ 868659 words of memory out of 5000000
+ 43079 multiletter control sequences out of 15000+600000
+ 661497 words of font info for 214 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,10n,79p,1217b,1289s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
-r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/shar
-e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texl
-ive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/
-fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw
-/times/utmri8a.pfb>
-Output written on main.pdf (32 pages, 2631470 bytes).
+ 75i,12n,79p,1061b,1289s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (33 pages, 2638471 bytes).
 PDF statistics:
- 560 PDF objects out of 1000 (max. 8388607)
- 472 compressed objects within 5 object streams
- 133 named destinations out of 1000 (max. 500000)
- 60313 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 561 PDF objects out of 1000 (max. 8388607)
+ 470 compressed objects within 5 object streams
+ 134 named destinations out of 1000 (max. 500000)
+ 60318 words of extra memory for PDF output out of 61914 (max. 10000000)
 

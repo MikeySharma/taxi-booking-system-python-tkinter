@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from datetime import date, timedelta
+
 from app.db.connection import Database
 from app.repositories.booking_repository import BookingRepository
 from app.repositories.user_repository import UserRepository
@@ -114,11 +116,14 @@ def seed_sample_data(database: Database) -> None:
     driver_1 = created_drivers[0]
     driver_2 = created_drivers[1]
 
+    alice_date = (date.today() + timedelta(days=3)).isoformat()
+    bob_date = (date.today() + timedelta(days=4)).isoformat()
+
     _, _, booking_1 = booking_service.create_booking(
         user_id=alice.id,
         pickup_location="University Gate",
         dropoff_location="City Center",
-        scheduled_date="2026-12-20",
+        scheduled_date=alice_date,
         scheduled_time="09:00",
         distance_text="7.5",
         car_type="Standard",
@@ -128,7 +133,7 @@ def seed_sample_data(database: Database) -> None:
         user_id=alice.id,
         pickup_location="Main Library",
         dropoff_location="Airport",
-        scheduled_date="2026-12-20",
+        scheduled_date=alice_date,
         scheduled_time="11:00",
         distance_text="15",
         car_type="Premium",
@@ -138,7 +143,7 @@ def seed_sample_data(database: Database) -> None:
         user_id=bob.id,
         pickup_location="Student Hostel",
         dropoff_location="Railway Station",
-        scheduled_date="2026-12-21",
+        scheduled_date=bob_date,
         scheduled_time="10:30",
         distance_text="10",
         car_type="SUV",
@@ -148,7 +153,7 @@ def seed_sample_data(database: Database) -> None:
         user_id=bob.id,
         pickup_location="Shopping Mall",
         dropoff_location="Hospital",
-        scheduled_date="2026-12-21",
+        scheduled_date=bob_date,
         scheduled_time="16:00",
         distance_text="5",
         car_type="Standard",
