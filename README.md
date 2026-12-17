@@ -34,7 +34,6 @@ app/
   models/
   db/
 tests/
-docs/
 ```
 
 ## Run
@@ -63,9 +62,3 @@ uv run -m app.main --cli
 ```bash
 uv run -m unittest discover -s tests -v
 ```
-
-## Additional Files
-
-- Viva prep notes: `VIVA_README.md`
-- OOP guide: `docs/OOP_GUIDE.md`
-- Report source: `report/main.tex`
